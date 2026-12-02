@@ -14,7 +14,7 @@
      query to pull a fresh index.html. The sessionStorage guard means a
      mismatch can never cause more than one reload per session, so a
      forgotten version bump degrades to one wasted reload, not a loop. */
-  var ASSET_VERSION = "2026-12-02a";
+  var ASSET_VERSION = "2026-12-02b";
   var RELOAD_GUARD = "surf-asset-reload";
 
   (function selfHealStaleAssets() {
@@ -1751,8 +1751,81 @@
     getData("stations-history").then(renderObservationSummary).catch(function () { setSummary("observations", "Land-station wind, last 16 hours"); });
     Promise.all([getData("stations-history"), getData("coastal").catch(function () { return null; })])
       .then(function (r) { renderDawnCall(r[0], r[1]); }).catch(function () {});
+    Promise.all([getData("stations-history").catch(function () { return null; }), getData("buoy").catch(function () { return null; })])
+      .then(function (r) { renderWindLine(r[0], r[1]); }).catch(function () {});
     getData("buoy").then(renderBuoySummary).catch(function () { setSummary("buoys", "Sea state at five buoys, last 24 hours"); });
     getData("rain").then(renderRainSummary).catch(function () {}); // keeps the static Rain line on failure
+  }
+
+  /* ---------- Wind in one sentence (2026-12-02) ----------
+     Under the Right now cells: what Donghe is doing (the station), what the
+     open water is doing (the Taitung and Lanyu buoys, the two with wind
+     sensors near Donghe — Chenggong's buoy has none), and whether it is
+     building or easing (change against the reading 3 h earlier: ±2 kt).
+     Directions are called against Donghe's beach for both, so "onshore"
+     means the same thing everywhere. A spot with no reading in 3 h is left
+     out; the line hides if neither part has one. */
+  function windLine(history, buoy, now) {
+    function clean(rows) { return rows.filter(function (r) { return r.s !== null && !isNaN(r.t); }).sort(function (a, b) { return a.t - b.t; }); }
+    function fresh(rows) { var l = rows[rows.length - 1]; return l && now - l.t <= 3 * 3600000 ? rows : null; }
+    function buoyRows(id) {
+      var s = ((buoy && buoy.records && buoy.records.Stations) || []).filter(function (x) { return x.StationID === id; })[0];
+      return clean(((s && s.Readings) || []).filter(function (r) { return r.PrimaryAnemometer; }).map(function (r) {
+        return { t: Date.parse(r.DateTime), s: num(r.PrimaryAnemometer.WindSpeed), d: num(r.PrimaryAnemometer.WindDirection) };
+      }));
+    }
+    function change(rows) {
+      var l = rows[rows.length - 1], target = l.t - 3 * 3600000, then = null;
+      rows.forEach(function (r) { if (Math.abs(r.t - target) <= 1800000) then = r; });
+      return then ? kt(l.s) - kt(then.s) : null;
+    }
+    function trendWord(c) { return c === null ? null : c >= 2 ? "building" : c <= -2 ? "easing" : "steady"; }
+    function describe(ms, dir, where) {
+      var k = kt(ms), call = windCallDonghe(ms, dir);
+      if (k < 1) return "calm " + where;
+      if (call === "light & variable" || dir === null) return "light and variable " + where;
+      return windStrength(k) + " " + call + " " + degToCompass(dir) + " " + where;
+    }
+    var land = fresh(clean(((history && history.C0S810 && history.C0S810.readings) || []).map(function (r) {
+      return { t: Date.parse(r.DateTime), s: num(r.WindSpeed), d: num(r.WindDirection) };
+    })));
+    var sea = [["Taitung", fresh(buoyRows("WRA007"))], ["Lanyu", fresh(buoyRows("C6S94"))]].filter(function (x) { return x[1]; });
+    if (!land && !sea.length) return null;
+
+    var parts = [], landC = null, seaC = null, latest = 0;
+    if (land) {
+      var l = land[land.length - 1];
+      parts.push(describe(l.s, l.d, "at Donghe") + (kt(l.s) >= 1 ? " (" + Math.round(kt(l.s)) + " kt)" : ""));
+      landC = change(land); latest = Math.max(latest, l.t);
+    }
+    if (sea.length) {
+      var lasts = sea.map(function (x) { return x[1][x[1].length - 1]; });
+      var kts = lasts.map(function (r) { return Math.round(kt(r.s)); }), u = 0, v = 0;
+      lasts.forEach(function (r) { if (r.d !== null) { u += r.s * Math.sin(r.d * Math.PI / 180); v += r.s * Math.cos(r.d * Math.PI / 180); } });
+      var dir = u || v ? (Math.atan2(u, v) * 180 / Math.PI + 360) % 360 : null;
+      var lo = Math.min.apply(null, kts), hi = Math.max.apply(null, kts);
+      parts.push(describe(mean(lasts.map(function (r) { return r.s; })), dir, "over the open water") +
+        " (" + (lo === hi ? lo : lo + "–" + hi) + " kt at the " + sea.map(function (x) { return x[0]; }).join(" and ") + " buoy" + (sea.length > 1 ? "s" : "") + ")");
+      var cs = sea.map(function (x) { return change(x[1]); }).filter(function (c) { return c !== null; });
+      seaC = cs.length ? mean(cs) : null;
+      lasts.forEach(function (r) { latest = Math.max(latest, r.t); });
+    }
+    var lw = trendWord(landC), sw = trendWord(seaC), trend = "";
+    if (lw && sw && lw !== sw && lw !== "steady" && sw !== "steady") trend = ", " + lw + " at Donghe but " + sw + " out at sea";
+    else if (lw || sw) {
+      var w = (lw && lw !== "steady") ? lw : (sw && sw !== "steady") ? sw : "steady";
+      trend = ", " + w + " over the last 3 hours";
+    }
+    var text = parts.join("; ") + trend + ".";
+    return { text: text.charAt(0).toUpperCase() + text.slice(1), at: latest };
+  }
+  function renderWindLine(history, buoy) {
+    var el = document.getElementById("windLine");
+    if (!el) return;
+    var w = windLine(history, buoy, Date.now());
+    if (!w) { el.hidden = true; return; }
+    el.innerHTML = '<span class="wind-line-k">Wind</span> ' + escapeHtml(w.text) + ' <span class="wind-line-t">' + fmtHMx.format(w.at) + "</span>";
+    el.hidden = false;
   }
 
   /* ---------- Early offshore at Donghe ----------

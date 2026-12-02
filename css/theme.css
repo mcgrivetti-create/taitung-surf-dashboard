@@ -221,3 +221,8 @@ button.outlook-day[aria-expanded="true"] .od-more { transform: rotate(-135deg); 
    so Sun spans the last row unless the dawn call is there to pair with it. */
 .newest { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--fc-band); border-radius: 2px; padding: 0.02rem 0.35rem; margin-left: 0.3rem; vertical-align: 2px; white-space: nowrap; }
 @media (max-width: 560px) { #nowSun:has(+ #dawnCall[hidden]) { grid-column: 1 / -1; } }
+
+/* Wind in one sentence under the Right now cells (2026-12-02). */
+.wind-line { margin: 0.7rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--text); }
+.wind-line-k { font-family: var(--font-display); font-weight: 800; margin-right: 0.2rem; }
+.wind-line-t { color: var(--text-dim); font-size: 0.8rem; white-space: nowrap; }

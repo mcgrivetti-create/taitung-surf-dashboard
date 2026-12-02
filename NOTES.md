@@ -92,6 +92,11 @@ WaveSlave's code verbatim; build our own versions of its features.
   "Probably not"; it was offshore 4 of 5 such mornings). Scores Oct 30–Nov 20
   vs the Donghe station: CWA rule 17/17 firm calls, Dawn call 18/20, ECMWF
   rule 16/22.
+- Under the Right now cells, one generated **wind sentence** (2026-12-02):
+  Donghe station + open water (Taitung and Lanyu buoys, called against
+  Donghe's beach) + building/easing (±2 kt vs 3 h earlier). The user
+  dropped the bigger "Wind at a glance" card idea for this.
+  Chenggong buoy has no wind sensor; Duli's has read 0 since 2026-11-12.
 - Right now shows **both buoys** side by side (layout A, chosen 2026-11-20):
   Chenggong and Taitung (WRA007), "newest" tag on the later reading.
   Taitung usually reads ~80% of Chenggong (Oct–Nov, middle half 68–100%).
