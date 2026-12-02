@@ -86,6 +86,12 @@ WaveSlave's code verbatim; build our own versions of its features.
 - Longer-period tag: avg(Open-Meteo, ECMWF mean period) ≥ 9.5 s "long",
   ≥ 9 s "longer".
 - Dawn call (Right now, 20:00–08:00): from Donghe station wind since 19:00.
+  Since 2026-12-02 it is capped at "Somewhat likely" when CWA forecasts
+  15 kt+ (not W–NW) for 05–08 (both misses Nov 19–20 had CWA at 19 kt).
+- 5-day offshore line, 11–14 kt band reads "Maybe offshore early" (was
+  "Probably not"; it was offshore 4 of 5 such mornings). Scores Oct 30–Nov 20
+  vs the Donghe station: CWA rule 17/17 firm calls, Dawn call 18/20, ECMWF
+  rule 16/22.
 - Right now shows **both buoys** side by side (layout A, chosen 2026-11-20):
   Chenggong and Taitung (WRA007), "newest" tag on the later reading.
   Taitung usually reads ~80% of Chenggong (Oct–Nov, middle half 68–100%).
