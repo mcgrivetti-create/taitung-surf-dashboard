@@ -1,13 +1,26 @@
 {
-  "fetchedAt": "2026-12-02T05:35:34.366Z",
+  "fetchedAt": "2026-12-02T06:13:56.750Z",
   "systems": [],
   "alerts": [],
-  "invests": [],
-  "investSatellite": null,
+  "invests": [
+    {
+      "id": "91P",
+      "potential": "LOW",
+      "geoReference": "570 NM WEST-NORTHWEST OF SWAINS ISLAND",
+      "windKtLow": 18,
+      "windKtHigh": 23,
+      "pressureMb": 1008,
+      "lat": -7.9,
+      "lon": 179.9,
+      "distanceNm": 3906,
+      "bearingDeg": 111
+    }
+  ],
+  "investSatellite": "https://www.metoc.navy.mil/jtwc/products/abpwsair.jpg",
   "advisory": {
-    "issuedZ": "01/1800Z",
-    "issuedAt": "2026-12-01T18:00:00.000Z",
+    "issuedZ": "02/0600Z",
+    "issuedAt": "2026-12-02T06:00:00.000Z",
     "url": "https://www.metoc.navy.mil/jtwc/products/abpwweb.txt",
-    "reissued": true
+    "reissued": false
   }
 }
