@@ -14,7 +14,7 @@
      query to pull a fresh index.html. The sessionStorage guard means a
      mismatch can never cause more than one reload per session, so a
      forgotten version bump degrades to one wasted reload, not a loop. */
-  var ASSET_VERSION = "2026-11-20b";
+  var ASSET_VERSION = "2026-12-02a";
   var RELOAD_GUARD = "surf-asset-reload";
 
   (function selfHealStaleAssets() {
@@ -1749,7 +1749,8 @@
     Promise.all([getData("tide"), getData("phase3-live").catch(function () { return null; })])
       .then(function (r) { renderTideSummary(r[0], r[1]); }).catch(function () { setSummary("tide", "Donghe tide chart, sun and moon"); });
     getData("stations-history").then(renderObservationSummary).catch(function () { setSummary("observations", "Land-station wind, last 16 hours"); });
-    getData("stations-history").then(renderDawnCall).catch(function () {});
+    Promise.all([getData("stations-history"), getData("coastal").catch(function () { return null; })])
+      .then(function (r) { renderDawnCall(r[0], r[1]); }).catch(function () {});
     getData("buoy").then(renderBuoySummary).catch(function () { setSummary("buoys", "Sea state at five buoys, last 24 hours"); });
     getData("rain").then(renderRainSummary).catch(function () {}); // keeps the static Rain line on failure
   }
@@ -1771,7 +1772,7 @@
     var fromLand = d !== null && angDiff(d, 285) <= 60; // W–NW gradient wind is offshore anyway
     if (fromLand && s <= 20) return { level: "likely", text: "Likely offshore early" };
     if (s <= 10) return { level: "likely", text: "Likely offshore early" };
-    if (s <= 14) return { level: "maybe", text: "Probably not offshore early" };
+    if (s <= 14) return { level: "maybe", text: "Maybe offshore early" };
     return { level: "unlikely", text: "Not likely offshore early" };
   }
 
@@ -1847,7 +1848,7 @@
      led to an offshore dawn 26 of 30 times as of 22:00 (31 of 35 by 04:00);
      4–8 kt mixed evenings 3 of 5. "Not likely" (8 kt+, not offshore) has had
      only one evening so far — its cut-off is an estimate. */
-  function dawnCall(rows, now) {
+  function dawnCall(rows, now, cwa) {
     var h = hourOf(now);
     if (!(h >= 20 || h < 8)) return null;
     var start = new Date((h >= 20 ? dayKey(now) : dayKey(now - 86400000)) + "T19:00:00+08:00").getTime();
@@ -1860,18 +1861,33 @@
     var u = 0, v = 0; mv.forEach(function (r) { u += Math.sin(r.d * Math.PI / 180); v += Math.cos(r.d * Math.PI / 180); });
     var dir = mv.length ? degToCompass((Math.atan2(u, v) * 180 / Math.PI + 360) % 360) : null;
     var level = offF >= 0.5 || (meanKt < 4 && onF < 0.5) ? "very" : meanKt >= 8 && offF < 0.5 ? "not" : "somewhat";
-    var text = { very: "Very likely", somewhat: "Somewhat likely", not: "Not likely" }[level];
     var why = level === "very" ? (offF >= 0.5 ? "already blowing offshore" : "light and not onshore") : level === "not" ? "a steady breeze off the sea" : "a light breeze, not offshore yet";
+    // CWA check (2026-12-02). A calm evening can't see a gradient wind that
+    // arrives overnight: on Nov 19 and 20 the evening said "Very likely",
+    // CWA forecast 19 kt for dawn, and the dawn wasn't offshore. So when
+    // CWA's 05–08 forecast is 15 kt+ and not from the land (W–NW), the call
+    // is capped at "Somewhat likely" — the same 15 kt line as the 5-day
+    // strip's "Not likely".
+    var dawnKey = h >= 20 ? dayKey(now + 86400000) : dayKey(now);
+    var cwaDawn = (cwa || []).filter(function (p) { var hr = hourOf(p.t); return dayKey(p.t) === dawnKey && hr >= 5 && hr <= 8 && p.s !== null; });
+    if (level === "very" && cwaDawn.length) {
+      var cwaKt = kt(mean(cwaDawn.map(function (p) { return p.s; }))), cwaD = cwaDawn[0].d;
+      if (cwaKt >= 15 && !(cwaD !== null && angDiff(cwaD, 285) <= 60)) {
+        level = "somewhat";
+        why = why + ", but CWA forecasts " + Math.round(cwaKt) + " kt" + (cwaD !== null ? " " + degToCompass(cwaD) : "") + " at dawn";
+      }
+    }
+    var text = { very: "Very likely", somewhat: "Somewhat likely", not: "Not likely" }[level];
     return { level: level, text: text, why: why, meanKt: Math.round(meanKt), dir: dir, n: ev.length, since: start, last: ev[ev.length - 1].t,
       dawn: fmtWeekday.format(h >= 20 ? now + 86400000 : now) };
   }
-  function renderDawnCall(history) {
+  function renderDawnCall(history, coastal) {
     var el = document.getElementById("dawnCall");
     if (!el) return;
     var rows = ((history && history.C0S810 && history.C0S810.readings) || []).map(function (r) {
       return { t: new Date(r.DateTime).getTime(), s: num(r.WindSpeed), d: num(r.WindDirection) };
     }).sort(function (a, b) { return a.t - b.t; });
-    var c = dawnCall(rows, window.__dawnNow || Date.now());
+    var c = dawnCall(rows, window.__dawnNow || Date.now(), coastal ? coastalSeries(coastal) : []);
     if (!c) { el.hidden = true; return; }
     el.hidden = false;
     el.className = "now-cell dawn-call dawn-" + c.level;
@@ -1919,7 +1935,7 @@
     var d = (Math.atan2(u, v) * 180 / Math.PI + 360) % 360;
     if ((d >= 281 || d <= 11) && s < 6) return { level: "likely", text: "Likely offshore early · ECMWF" };
     if (d > 11 && d < 101) return { level: "unlikely", text: "Not likely offshore early · ECMWF" };
-    return { level: "maybe", text: "Probably not offshore early · ECMWF" };
+    return { level: "maybe", text: "Maybe offshore early · ECMWF" };
   }
 
   /* ---------- Right now + next 3 days ---------- */
