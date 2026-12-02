@@ -10,9 +10,15 @@ settled — ask before reversing one.** Add to it when a new decision is made.
 - Everything lives in GitHub (`mcgrivetti-create/taitung-surf-dashboard`):
   code, `data/` (committed by the data job), and the `CWA_API_KEY` secret.
   The site is GitHub Pages from `main`.
-- New computer: install Git, `git clone https://github.com/mcgrivetti-create/taitung-surf-dashboard.git`
-  to a folder **outside OneDrive** (OneDrive sync and Git corrupt each other
-  when two machines share one folder).
+- Each computer has its own copy at **`C:\dev\taitung-surf-dashboard`** (moved
+  out of OneDrive on 2026-12-02). Never keep the project in OneDrive or
+  Dropbox: their sync and Git overwrite each other. GitHub is the only sync.
+- New computer: install Git, then in `C:\dev` run
+  `git clone https://github.com/mcgrivetti-create/taitung-surf-dashboard.git`.
+  The repo is large (a data commit every 20 min) and a full download can
+  break off ("RPC failed; curl 18"). If it does, delete the half-made folder
+  and use `git clone --depth 200 <same URL>`; a shallow copy pulls and pushes
+  normally. Then set `git config user.name mcgrivetti` and `user.email` in it.
 - The bot commits data every ~20 min, so always `git pull --rebase` before
   starting and before pushing.
 - The owner prefers questions one at a time, multiple-choice or short answer.
