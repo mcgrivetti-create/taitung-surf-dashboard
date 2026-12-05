@@ -1,13 +1,26 @@
 {
-  "fetchedAt": "2026-12-05T18:13:44.289Z",
+  "fetchedAt": "2026-12-05T18:33:43.480Z",
   "systems": [],
   "alerts": [],
-  "invests": [],
-  "investSatellite": null,
+  "invests": [
+    {
+      "id": "92W",
+      "potential": "LOW",
+      "geoReference": "303 NM SOUTHEAST OF HUE",
+      "windKtLow": 18,
+      "windKtHigh": 23,
+      "pressureMb": 1008,
+      "lat": 13.3,
+      "lon": 111.6,
+      "distanceNm": 802,
+      "bearingDeg": 225
+    }
+  ],
+  "investSatellite": "https://www.metoc.navy.mil/jtwc/products/abpwsair.jpg",
   "advisory": {
-    "issuedZ": "05/0600Z",
-    "issuedAt": "2026-12-05T06:00:00.000Z",
+    "issuedZ": "05/1800Z",
+    "issuedAt": "2026-12-05T18:00:00.000Z",
     "url": "https://www.metoc.navy.mil/jtwc/products/abpwweb.txt",
-    "reissued": false
+    "reissued": true
   }
 }
