@@ -180,6 +180,14 @@
             "WaveDirectionDescription": "E",
             "WavePeriod": "6.4",
             "SeaTemperature": "25.4"
+          },
+          {
+            "DateTime": "2026-12-06T04:00:00+08:00",
+            "WaveHeight": "1.1",
+            "WaveDirection": "94.0",
+            "WaveDirectionDescription": "E",
+            "WavePeriod": "6.5",
+            "SeaTemperature": "25.4"
           }
         ]
       },
@@ -861,10 +869,41 @@
               "Layer": [
                 {
                   "LayerNumber": "1",
+                  "CurrentDirection": "42",
+                  "CurrentDirectionDescription": "NE",
+                  "CurrentSpeed": "0.72",
+                  "CurrentSpeedInKnots": "1.40"
+                }
+              ]
+            }
+          },
+          {
+            "DateTime": "2026-12-06T05:00:00+08:00",
+            "TideHeight": "None",
+            "TideLevel": "-",
+            "WaveHeight": "1.5",
+            "WaveDirection": "123.0",
+            "WaveDirectionDescription": "ESE",
+            "WavePeriod": "6.8",
+            "SeaTemperature": "26.2",
+            "Temperature": "None",
+            "StationPressure": "1014.1",
+            "PrimaryAnemometer": {
+              "WindSpeed": "1.7",
+              "WindScale": "2",
+              "WindDirection": "355.0",
+              "WindDirectionDescription": "N",
+              "MaximumWindSpeed": "3.6",
+              "MaximumWindScale": "3"
+            },
+            "SeaCurrents": {
+              "Layer": [
+                {
+                  "LayerNumber": "1",
                   "CurrentDirection": "38",
                   "CurrentDirectionDescription": "NE",
-                  "CurrentSpeed": "0.69",
-                  "CurrentSpeedInKnots": "1.34"
+                  "CurrentSpeed": "0.77",
+                  "CurrentSpeedInKnots": "1.50"
                 }
               ]
             }
