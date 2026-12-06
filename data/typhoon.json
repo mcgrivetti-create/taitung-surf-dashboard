@@ -1,7 +1,41 @@
 {
-  "fetchedAt": "2026-12-06T03:13:39.765Z",
+  "fetchedAt": "2026-12-06T03:33:42.968Z",
   "systems": [],
-  "alerts": [],
+  "alerts": [
+    {
+      "alertId": "WTPN21",
+      "issuedZ": "06/0330Z",
+      "issuedAt": "2026-12-06T03:30:00.000Z",
+      "textUrl": "https://www.metoc.navy.mil/jtwc/products/wp9226web.txt",
+      "graphic": "https://www.metoc.navy.mil/jtwc/products/wp9226.gif",
+      "satellite": "",
+      "investId": null,
+      "corridorNm": 115,
+      "lineFrom": {
+        "lat": 13.1,
+        "lon": 111.8
+      },
+      "lineTo": {
+        "lat": 17.8,
+        "lon": 110
+      },
+      "windowLowH": 12,
+      "windowHighH": 24,
+      "lat": 13.2,
+      "lon": 111.6,
+      "distanceNm": 807,
+      "bearingDeg": 225,
+      "movingText": "NORTHWESTWARD",
+      "movingKt": 6,
+      "areaWindKtLow": 18,
+      "areaWindKtHigh": 23,
+      "maxWindKtLow": 18,
+      "maxWindKtHigh": 23,
+      "pressureMb": 1005,
+      "potential": "HIGH",
+      "decisionByZ": "070330Z"
+    }
+  ],
   "invests": [
     {
       "id": "92W",
