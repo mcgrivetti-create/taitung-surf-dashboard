@@ -1,39 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T20:33:41.348Z",
+  "fetchedAt": "2026-12-06T21:13:40.608Z",
   "systems": [],
   "alerts": [
     {
       "alertId": "WTPN21",
-      "issuedZ": "06/0330Z",
-      "issuedAt": "2026-12-06T03:30:00.000Z",
+      "issuedZ": "06/2100Z",
+      "issuedAt": "2026-12-06T21:00:00.000Z",
       "textUrl": "https://www.metoc.navy.mil/jtwc/products/wp9226web.txt",
-      "graphic": "https://www.metoc.navy.mil/jtwc/products/wp9226.gif",
+      "graphic": "",
       "satellite": "https://www.metoc.navy.mil/jtwc/products/92W_060330sair.jpg",
-      "investId": "92W",
-      "corridorNm": 115,
-      "lineFrom": {
-        "lat": 13.1,
-        "lon": 111.8
-      },
-      "lineTo": {
-        "lat": 17.8,
-        "lon": 110
-      },
-      "windowLowH": 12,
-      "windowHighH": 24,
-      "lat": 13.2,
-      "lon": 111.6,
-      "distanceNm": 807,
-      "bearingDeg": 225,
-      "movingText": "NORTHWESTWARD",
-      "movingKt": 6,
-      "areaWindKtLow": 18,
-      "areaWindKtHigh": 23,
-      "maxWindKtLow": 18,
-      "maxWindKtHigh": 23,
-      "pressureMb": 1005,
-      "potential": "HIGH",
-      "decisionByZ": "070330Z"
+      "investId": null,
+      "maxWindKtLow": 12,
+      "maxWindKtHigh": 17,
+      "pressureMb": 1008,
+      "decisionByZ": null
     }
   ],
   "invests": [
