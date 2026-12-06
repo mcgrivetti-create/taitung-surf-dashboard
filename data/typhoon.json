@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T03:33:42.968Z",
+  "fetchedAt": "2026-12-06T04:13:41.439Z",
   "systems": [],
   "alerts": [
     {
@@ -8,7 +8,7 @@
       "issuedAt": "2026-12-06T03:30:00.000Z",
       "textUrl": "https://www.metoc.navy.mil/jtwc/products/wp9226web.txt",
       "graphic": "https://www.metoc.navy.mil/jtwc/products/wp9226.gif",
-      "satellite": "",
+      "satellite": "https://www.metoc.navy.mil/jtwc/products/92W_060330sair.jpg",
       "investId": null,
       "corridorNm": 115,
       "lineFrom": {
@@ -39,21 +39,21 @@
   "invests": [
     {
       "id": "92W",
-      "potential": "LOW",
-      "geoReference": "267 NM SOUTHEAST OF HUE",
+      "potential": null,
+      "geoReference": "303 NM SOUTHEAST OF HUE",
       "windKtLow": 18,
       "windKtHigh": 23,
       "pressureMb": 1008,
-      "lat": 13.9,
-      "lon": 111.3,
-      "distanceNm": 788,
-      "bearingDeg": 228
+      "lat": 13.2,
+      "lon": 111.6,
+      "distanceNm": 807,
+      "bearingDeg": 225
     }
   ],
   "investSatellite": "https://www.metoc.navy.mil/jtwc/products/abpwsair.jpg",
   "advisory": {
-    "issuedZ": "06/0000Z",
-    "issuedAt": "2026-12-06T00:00:00.000Z",
+    "issuedZ": "06/0330Z",
+    "issuedAt": "2026-12-06T03:30:00.000Z",
     "url": "https://www.metoc.navy.mil/jtwc/products/abpwweb.txt",
     "reissued": true
   }
