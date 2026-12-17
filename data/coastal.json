@@ -19,24 +19,6 @@
                 "ElementName": "風速",
                 "Time": [
                   {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "WindSpeedKts": "19",
-                      "WindSpeed": "9.8",
-                      "BeaufortScale": "5",
-                      "WindSpeedKph": "35.2"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "WindSpeedKts": "16",
-                      "WindSpeed": "8.2",
-                      "BeaufortScale": "5",
-                      "WindSpeedKph": "29.6"
-                    }
-                  },
-                  {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
                       "WindSpeedKts": "15",
@@ -314,24 +296,30 @@
                       "BeaufortScale": "5",
                       "WindSpeedKph": "37.0"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "WindSpeedKts": "18",
+                      "WindSpeed": "9.3",
+                      "BeaufortScale": "5",
+                      "WindSpeedKph": "33.3"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "WindSpeedKts": "17",
+                      "WindSpeed": "8.7",
+                      "BeaufortScale": "5",
+                      "WindSpeedKph": "31.5"
+                    }
                   }
                 ]
               },
               {
                 "ElementName": "風向",
                 "Time": [
-                  {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "WindDirection": "東北風"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "WindDirection": "東北風"
-                    }
-                  },
                   {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
@@ -517,6 +505,18 @@
                     "ElementValue": {
                       "WindDirection": "偏北風"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "WindDirection": "偏北風"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "WindDirection": "偏北風"
+                    }
                   }
                 ]
               },
@@ -524,27 +524,15 @@
                 "ElementName": "雲量",
                 "Time": [
                   {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "SkyCover": "97.0"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "SkyCover": "73.0"
-                    }
-                  },
-                  {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
-                      "SkyCover": "75.0"
+                      "SkyCover": "95.0"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T03:00:00+08:00",
                     "ElementValue": {
-                      "SkyCover": "76.0"
+                      "SkyCover": "98.0"
                     }
                   },
                   {
@@ -720,6 +708,18 @@
                     "ElementValue": {
                       "SkyCover": "51.0"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "SkyCover": "58.0"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "SkyCover": "41.0"
+                    }
                   }
                 ]
               },
@@ -727,31 +727,17 @@
                 "ElementName": "天氣現象",
                 "Time": [
                   {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "Weather": "短暫陣雨",
-                      "WeatherCode": "08"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "Weather": "短暫陣雨",
-                      "WeatherCode": "08"
-                    }
-                  },
-                  {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
-                      "Weather": "多雲",
-                      "WeatherCode": "04"
+                      "Weather": "短暫雨",
+                      "WeatherCode": "08"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T03:00:00+08:00",
                     "ElementValue": {
-                      "Weather": "多雲",
-                      "WeatherCode": "04"
+                      "Weather": "短暫雨",
+                      "WeatherCode": "08"
                     }
                   },
                   {
@@ -955,6 +941,20 @@
                     "ElementValue": {
                       "Weather": "多雲",
                       "WeatherCode": "04"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "Weather": "多雲",
+                      "WeatherCode": "04"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "Weather": "晴天",
+                      "WeatherCode": "01"
                     }
                   }
                 ]
@@ -963,81 +963,69 @@
                 "ElementName": "浪高",
                 "Time": [
                   {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
+                    "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
                       "WaveHeight": "1.6"
                     }
                   },
                   {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "WaveHeight": "1.7"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-18T00:00:00+08:00",
-                    "ElementValue": {
-                      "WaveHeight": "1.7"
-                    }
-                  },
-                  {
                     "DataTime": "2026-12-18T03:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T06:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.9"
+                      "WaveHeight": "1.5"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T09:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "1.5"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T12:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.9"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T15:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.9"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T18:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.9"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-18T21:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-19T00:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "1.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-19T03:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "1.5"
                     }
                   },
                   {
                     "DataTime": "2026-12-19T06:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.7"
+                      "WaveHeight": "1.5"
                     }
                   },
                   {
@@ -1085,61 +1073,61 @@
                   {
                     "DataTime": "2026-12-20T06:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.5"
+                      "WaveHeight": "1.7"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T09:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "1.8"
+                      "WaveHeight": "2.3"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T12:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.4"
+                      "WaveHeight": "2.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T15:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.6"
+                      "WaveHeight": "2.7"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T18:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.7"
+                      "WaveHeight": "2.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T21:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.7"
+                      "WaveHeight": "2.6"
                     }
                   },
                   {
                     "DataTime": "2026-12-21T00:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.6"
+                      "WaveHeight": "2.5"
                     }
                   },
                   {
                     "DataTime": "2026-12-21T03:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.5"
+                      "WaveHeight": "2.3"
                     }
                   },
                   {
                     "DataTime": "2026-12-21T06:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.4"
+                      "WaveHeight": "2.2"
                     }
                   },
                   {
                     "DataTime": "2026-12-21T09:00:00+08:00",
                     "ElementValue": {
-                      "WaveHeight": "2.3"
+                      "WaveHeight": "2.2"
                     }
                   },
                   {
@@ -1157,7 +1145,19 @@
                   {
                     "DataTime": "2026-12-21T18:00:00+08:00",
                     "ElementValue": {
+                      "WaveHeight": "2.1"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
                       "WaveHeight": "2.0"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "WaveHeight": "1.9"
                     }
                   }
                 ]
@@ -1165,18 +1165,6 @@
               {
                 "ElementName": "浪向",
                 "Time": [
-                  {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "WaveDirection": "偏東"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "WaveDirection": "東北"
-                    }
-                  },
                   {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
@@ -1362,24 +1350,24 @@
                     "ElementValue": {
                       "WaveDirection": "東北"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "WaveDirection": "東北"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "WaveDirection": "東北"
+                    }
                   }
                 ]
               },
               {
                 "ElementName": "浪週期",
                 "Time": [
-                  {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "WavePeriod": "5.7"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "WavePeriod": "5.7"
-                    }
-                  },
                   {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
@@ -1419,7 +1407,7 @@
                   {
                     "DataTime": "2026-12-18T18:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "7.0"
+                      "WavePeriod": "6.9"
                     }
                   },
                   {
@@ -1443,7 +1431,7 @@
                   {
                     "DataTime": "2026-12-19T06:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "6.8"
+                      "WavePeriod": "6.9"
                     }
                   },
                   {
@@ -1473,7 +1461,7 @@
                   {
                     "DataTime": "2026-12-19T21:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "6.8"
+                      "WavePeriod": "6.9"
                     }
                   },
                   {
@@ -1485,13 +1473,13 @@
                   {
                     "DataTime": "2026-12-20T03:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "6.7"
+                      "WavePeriod": "6.8"
                     }
                   },
                   {
                     "DataTime": "2026-12-20T06:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "5.9"
+                      "WavePeriod": "6.0"
                     }
                   },
                   {
@@ -1521,7 +1509,7 @@
                   {
                     "DataTime": "2026-12-20T21:00:00+08:00",
                     "ElementValue": {
-                      "WavePeriod": "7.7"
+                      "WavePeriod": "7.8"
                     }
                   },
                   {
@@ -1565,28 +1553,24 @@
                     "ElementValue": {
                       "WavePeriod": "7.1"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "WavePeriod": "7.0"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "WavePeriod": "6.9"
+                    }
                   }
                 ]
               },
               {
                 "ElementName": "流速",
                 "Time": [
-                  {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "OceanCurrentSpeedKts": "<1",
-                      "OceanCurrentSpeed": "0.1",
-                      "OceanCurrentSpeedKph": "0.4"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "OceanCurrentSpeedKts": "<1",
-                      "OceanCurrentSpeed": "0.2",
-                      "OceanCurrentSpeedKph": "0.7"
-                    }
-                  },
                   {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
@@ -1834,24 +1818,28 @@
                       "OceanCurrentSpeed": "-",
                       "OceanCurrentSpeedKph": "-"
                     }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "OceanCurrentSpeedKts": "-",
+                      "OceanCurrentSpeed": "-",
+                      "OceanCurrentSpeedKph": "-"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
+                    "ElementValue": {
+                      "OceanCurrentSpeedKts": "-",
+                      "OceanCurrentSpeed": "-",
+                      "OceanCurrentSpeedKph": "-"
+                    }
                   }
                 ]
               },
               {
                 "ElementName": "流向",
                 "Time": [
-                  {
-                    "DataTime": "2026-12-17T18:00:00+08:00",
-                    "ElementValue": {
-                      "OceanCurrentDirection": "東北"
-                    }
-                  },
-                  {
-                    "DataTime": "2026-12-17T21:00:00+08:00",
-                    "ElementValue": {
-                      "OceanCurrentDirection": "東北"
-                    }
-                  },
                   {
                     "DataTime": "2026-12-18T00:00:00+08:00",
                     "ElementValue": {
@@ -2034,6 +2022,18 @@
                   },
                   {
                     "DataTime": "2026-12-21T18:00:00+08:00",
+                    "ElementValue": {
+                      "OceanCurrentDirection": "-"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-21T21:00:00+08:00",
+                    "ElementValue": {
+                      "OceanCurrentDirection": "-"
+                    }
+                  },
+                  {
+                    "DataTime": "2026-12-22T00:00:00+08:00",
                     "ElementValue": {
                       "OceanCurrentDirection": "-"
                     }
