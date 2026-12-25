@@ -2,138 +2,10 @@
   "records": {
     "Station": [
       {
-        "StationName": "東河",
-        "StationId": "C0S810",
-        "ObsTime": {
-          "DateTime": "2026-12-26T03:00:00+08:00"
-        },
-        "GeoInfo": {
-          "Coordinates": [
-            {
-              "CoordinateName": "TWD67",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "22.973611",
-              "StationLongitude": "121.298333"
-            },
-            {
-              "CoordinateName": "WGS84",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "22.972672",
-              "StationLongitude": "121.303986"
-            }
-          ],
-          "StationAltitude": "65.0",
-          "CountyName": "臺東縣",
-          "TownName": "東河鄉",
-          "CountyCode": "10014",
-          "TownCode": "10014070"
-        },
-        "WeatherElement": {
-          "Weather": "陰",
-          "Now": {
-            "Precipitation": "0.0"
-          },
-          "WindDirection": "34.0",
-          "WindSpeed": "3.7",
-          "AirTemperature": "16.5",
-          "RelativeHumidity": "77",
-          "AirPressure": "1017.3",
-          "GustInfo": {
-            "PeakGustSpeed": "10.5",
-            "Occurred_at": {
-              "WindDirection": "47.0",
-              "DateTime": "2026-12-26T02:23:00+08:00"
-            }
-          },
-          "DailyExtreme": {
-            "DailyHigh": {
-              "TemperatureInfo": {
-                "AirTemperature": "17.1",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T00:10:00+08:00"
-                }
-              }
-            },
-            "DailyLow": {
-              "TemperatureInfo": {
-                "AirTemperature": "16.5",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T03:00:00+08:00"
-                }
-              }
-            }
-          }
-        }
-      },
-      {
-        "StationName": "都歷",
-        "StationId": "C0SA30",
-        "ObsTime": {
-          "DateTime": "2026-12-26T03:00:00+08:00"
-        },
-        "GeoInfo": {
-          "Coordinates": [
-            {
-              "CoordinateName": "TWD67",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "23.022142",
-              "StationLongitude": "121.315558"
-            },
-            {
-              "CoordinateName": "WGS84",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "23.020333",
-              "StationLongitude": "121.323642"
-            }
-          ],
-          "StationAltitude": "92.0",
-          "CountyName": "臺東縣",
-          "TownName": "成功鎮",
-          "CountyCode": "10014",
-          "TownCode": "10014020"
-        },
-        "WeatherElement": {
-          "Weather": "陰",
-          "Now": {
-            "Precipitation": "0.0"
-          },
-          "WindDirection": "23.0",
-          "WindSpeed": "7.9",
-          "AirTemperature": "16.1",
-          "RelativeHumidity": "75",
-          "AirPressure": "1012.6",
-          "GustInfo": {
-            "PeakGustSpeed": "15.4",
-            "Occurred_at": {
-              "WindDirection": "16.0",
-              "DateTime": "2026-12-26T02:08:00+08:00"
-            }
-          },
-          "DailyExtreme": {
-            "DailyHigh": {
-              "TemperatureInfo": {
-                "AirTemperature": "16.6",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T01:20:00+08:00"
-                }
-              }
-            },
-            "DailyLow": {
-              "TemperatureInfo": {
-                "AirTemperature": "16.1",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T03:00:00+08:00"
-                }
-              }
-            }
-          }
-        }
-      },
-      {
         "StationName": "豐濱",
         "StationId": "C0T9I0",
         "ObsTime": {
-          "DateTime": "2026-12-26T03:00:00+08:00"
+          "DateTime": "2026-12-26T04:00:00+08:00"
         },
         "GeoInfo": {
           "Coordinates": [
@@ -157,20 +29,20 @@
           "TownCode": "10015080"
         },
         "WeatherElement": {
-          "Weather": "陰",
+          "Weather": "-99",
           "Now": {
             "Precipitation": "0.0"
           },
-          "WindDirection": "33.0",
-          "WindSpeed": "6.6",
-          "AirTemperature": "15.6",
-          "RelativeHumidity": "76",
-          "AirPressure": "1006.5",
+          "WindDirection": "32.0",
+          "WindSpeed": "5.5",
+          "AirTemperature": "15.3",
+          "RelativeHumidity": "78",
+          "AirPressure": "1006.8",
           "GustInfo": {
-            "PeakGustSpeed": "15.2",
+            "PeakGustSpeed": "17.0",
             "Occurred_at": {
-              "WindDirection": "21.0",
-              "DateTime": "2026-12-26T02:53:00+08:00"
+              "WindDirection": "39.0",
+              "DateTime": "2026-12-26T03:02:00+08:00"
             }
           },
           "DailyExtreme": {
@@ -184,9 +56,137 @@
             },
             "DailyLow": {
               "TemperatureInfo": {
-                "AirTemperature": "15.4",
+                "AirTemperature": "15.3",
                 "Occurred_at": {
-                  "DateTime": "2026-12-26T02:20:00+08:00"
+                  "DateTime": "2026-12-26T04:00:00+08:00"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "StationName": "東河",
+        "StationId": "C0S810",
+        "ObsTime": {
+          "DateTime": "2026-12-26T04:00:00+08:00"
+        },
+        "GeoInfo": {
+          "Coordinates": [
+            {
+              "CoordinateName": "TWD67",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "22.973611",
+              "StationLongitude": "121.298333"
+            },
+            {
+              "CoordinateName": "WGS84",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "22.972672",
+              "StationLongitude": "121.303986"
+            }
+          ],
+          "StationAltitude": "65.0",
+          "CountyName": "臺東縣",
+          "TownName": "東河鄉",
+          "CountyCode": "10014",
+          "TownCode": "10014070"
+        },
+        "WeatherElement": {
+          "Weather": "-99",
+          "Now": {
+            "Precipitation": "0.0"
+          },
+          "WindDirection": "28.0",
+          "WindSpeed": "3.3",
+          "AirTemperature": "16.6",
+          "RelativeHumidity": "72",
+          "AirPressure": "1017.5",
+          "GustInfo": {
+            "PeakGustSpeed": "11.7",
+            "Occurred_at": {
+              "WindDirection": "33.0",
+              "DateTime": "2026-12-26T03:02:00+08:00"
+            }
+          },
+          "DailyExtreme": {
+            "DailyHigh": {
+              "TemperatureInfo": {
+                "AirTemperature": "17.1",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T00:10:00+08:00"
+                }
+              }
+            },
+            "DailyLow": {
+              "TemperatureInfo": {
+                "AirTemperature": "16.3",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T03:30:00+08:00"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "StationName": "都歷",
+        "StationId": "C0SA30",
+        "ObsTime": {
+          "DateTime": "2026-12-26T04:00:00+08:00"
+        },
+        "GeoInfo": {
+          "Coordinates": [
+            {
+              "CoordinateName": "TWD67",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "23.022142",
+              "StationLongitude": "121.315558"
+            },
+            {
+              "CoordinateName": "WGS84",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "23.020333",
+              "StationLongitude": "121.323642"
+            }
+          ],
+          "StationAltitude": "92.0",
+          "CountyName": "臺東縣",
+          "TownName": "成功鎮",
+          "CountyCode": "10014",
+          "TownCode": "10014020"
+        },
+        "WeatherElement": {
+          "Weather": "-99",
+          "Now": {
+            "Precipitation": "0.0"
+          },
+          "WindDirection": "16.0",
+          "WindSpeed": "7.5",
+          "AirTemperature": "16.4",
+          "RelativeHumidity": "69",
+          "AirPressure": "1012.6",
+          "GustInfo": {
+            "PeakGustSpeed": "16.0",
+            "Occurred_at": {
+              "WindDirection": "13.0",
+              "DateTime": "2026-12-26T03:48:00+08:00"
+            }
+          },
+          "DailyExtreme": {
+            "DailyHigh": {
+              "TemperatureInfo": {
+                "AirTemperature": "16.6",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T01:20:00+08:00"
+                }
+              }
+            },
+            "DailyLow": {
+              "TemperatureInfo": {
+                "AirTemperature": "15.9",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T03:20:00+08:00"
                 }
               }
             }
