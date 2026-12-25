@@ -2,74 +2,10 @@
   "records": {
     "Station": [
       {
-        "StationName": "豐濱",
-        "StationId": "C0T9I0",
-        "ObsTime": {
-          "DateTime": "2026-12-26T02:00:00+08:00"
-        },
-        "GeoInfo": {
-          "Coordinates": [
-            {
-              "CoordinateName": "TWD67",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "23.585708",
-              "StationLongitude": "121.506678"
-            },
-            {
-              "CoordinateName": "WGS84",
-              "CoordinateFormat": "decimal degrees",
-              "StationLatitude": "23.583897",
-              "StationLongitude": "121.514806"
-            }
-          ],
-          "StationAltitude": "152.0",
-          "CountyName": "花蓮縣",
-          "TownName": "豐濱鄉",
-          "CountyCode": "10015",
-          "TownCode": "10015080"
-        },
-        "WeatherElement": {
-          "Weather": "陰",
-          "Now": {
-            "Precipitation": "0.0"
-          },
-          "WindDirection": "40.0",
-          "WindSpeed": "6.9",
-          "AirTemperature": "15.7",
-          "RelativeHumidity": "79",
-          "AirPressure": "1006.6",
-          "GustInfo": {
-            "PeakGustSpeed": "14.1",
-            "Occurred_at": {
-              "WindDirection": "36.0",
-              "DateTime": "2026-12-26T01:45:00+08:00"
-            }
-          },
-          "DailyExtreme": {
-            "DailyHigh": {
-              "TemperatureInfo": {
-                "AirTemperature": "16.4",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T00:10:00+08:00"
-                }
-              }
-            },
-            "DailyLow": {
-              "TemperatureInfo": {
-                "AirTemperature": "15.7",
-                "Occurred_at": {
-                  "DateTime": "2026-12-26T02:00:00+08:00"
-                }
-              }
-            }
-          }
-        }
-      },
-      {
         "StationName": "東河",
         "StationId": "C0S810",
         "ObsTime": {
-          "DateTime": "2026-12-26T02:00:00+08:00"
+          "DateTime": "2026-12-26T03:00:00+08:00"
         },
         "GeoInfo": {
           "Coordinates": [
@@ -97,16 +33,16 @@
           "Now": {
             "Precipitation": "0.0"
           },
-          "WindDirection": "30.0",
+          "WindDirection": "34.0",
           "WindSpeed": "3.7",
-          "AirTemperature": "16.6",
-          "RelativeHumidity": "79",
-          "AirPressure": "1017.4",
+          "AirTemperature": "16.5",
+          "RelativeHumidity": "77",
+          "AirPressure": "1017.3",
           "GustInfo": {
-            "PeakGustSpeed": "15.4",
+            "PeakGustSpeed": "10.5",
             "Occurred_at": {
-              "WindDirection": "55.0",
-              "DateTime": "2026-12-26T01:27:00+08:00"
+              "WindDirection": "47.0",
+              "DateTime": "2026-12-26T02:23:00+08:00"
             }
           },
           "DailyExtreme": {
@@ -120,9 +56,9 @@
             },
             "DailyLow": {
               "TemperatureInfo": {
-                "AirTemperature": "16.6",
+                "AirTemperature": "16.5",
                 "Occurred_at": {
-                  "DateTime": "2026-12-26T02:00:00+08:00"
+                  "DateTime": "2026-12-26T03:00:00+08:00"
                 }
               }
             }
@@ -133,7 +69,7 @@
         "StationName": "都歷",
         "StationId": "C0SA30",
         "ObsTime": {
-          "DateTime": "2026-12-26T02:00:00+08:00"
+          "DateTime": "2026-12-26T03:00:00+08:00"
         },
         "GeoInfo": {
           "Coordinates": [
@@ -161,16 +97,16 @@
           "Now": {
             "Precipitation": "0.0"
           },
-          "WindDirection": "24.0",
-          "WindSpeed": "7.0",
-          "AirTemperature": "16.3",
-          "RelativeHumidity": "77",
-          "AirPressure": "1012.9",
+          "WindDirection": "23.0",
+          "WindSpeed": "7.9",
+          "AirTemperature": "16.1",
+          "RelativeHumidity": "75",
+          "AirPressure": "1012.6",
           "GustInfo": {
-            "PeakGustSpeed": "14.3",
+            "PeakGustSpeed": "15.4",
             "Occurred_at": {
-              "WindDirection": "26.0",
-              "DateTime": "2026-12-26T01:38:00+08:00"
+              "WindDirection": "16.0",
+              "DateTime": "2026-12-26T02:08:00+08:00"
             }
           },
           "DailyExtreme": {
@@ -184,9 +120,73 @@
             },
             "DailyLow": {
               "TemperatureInfo": {
-                "AirTemperature": "16.3",
+                "AirTemperature": "16.1",
                 "Occurred_at": {
-                  "DateTime": "2026-12-26T02:00:00+08:00"
+                  "DateTime": "2026-12-26T03:00:00+08:00"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "StationName": "豐濱",
+        "StationId": "C0T9I0",
+        "ObsTime": {
+          "DateTime": "2026-12-26T03:00:00+08:00"
+        },
+        "GeoInfo": {
+          "Coordinates": [
+            {
+              "CoordinateName": "TWD67",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "23.585708",
+              "StationLongitude": "121.506678"
+            },
+            {
+              "CoordinateName": "WGS84",
+              "CoordinateFormat": "decimal degrees",
+              "StationLatitude": "23.583897",
+              "StationLongitude": "121.514806"
+            }
+          ],
+          "StationAltitude": "152.0",
+          "CountyName": "花蓮縣",
+          "TownName": "豐濱鄉",
+          "CountyCode": "10015",
+          "TownCode": "10015080"
+        },
+        "WeatherElement": {
+          "Weather": "陰",
+          "Now": {
+            "Precipitation": "0.0"
+          },
+          "WindDirection": "33.0",
+          "WindSpeed": "6.6",
+          "AirTemperature": "15.6",
+          "RelativeHumidity": "76",
+          "AirPressure": "1006.5",
+          "GustInfo": {
+            "PeakGustSpeed": "15.2",
+            "Occurred_at": {
+              "WindDirection": "21.0",
+              "DateTime": "2026-12-26T02:53:00+08:00"
+            }
+          },
+          "DailyExtreme": {
+            "DailyHigh": {
+              "TemperatureInfo": {
+                "AirTemperature": "16.4",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T00:10:00+08:00"
+                }
+              }
+            },
+            "DailyLow": {
+              "TemperatureInfo": {
+                "AirTemperature": "15.4",
+                "Occurred_at": {
+                  "DateTime": "2026-12-26T02:20:00+08:00"
                 }
               }
             }
