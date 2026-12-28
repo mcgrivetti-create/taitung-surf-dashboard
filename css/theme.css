@@ -16,6 +16,16 @@
   --accent-2: #2f7a52;
   --danger: #a8452f;
   --warn: #8a6a1f;
+  /* Traffic-light ratings (2026-12-28). One scale for bars, arrows and the
+     rating pills, so a rating means one colour everywhere. Replaces a set
+     where Poor #a8452f and Firing #c8553d were near-identical red-browns
+     and the best rating read as a warning. Tuned to Mountain Mist rather
+     than pure traffic-light hues. */
+  --rate-flat: #9aa8a0;
+  --rate-poor: #c0392b;
+  --rate-fair: #d4a017;
+  --rate-good: #2e8b57;
+  --rate-firing: #1faa4d;
   --radius: 6px;
   --shadow: 0 1px 2px rgba(34, 48, 42, 0.06);
   --rule: #b9c6bc;
@@ -47,6 +57,11 @@
   --accent-2: #8fd3a8;
   --danger: #e9907a;
   --warn: #e0c07a;
+  --rate-flat: #6d7f76;
+  --rate-poor: #e9907a;
+  --rate-fair: #e8c766;
+  --rate-good: #7fc49b;
+  --rate-firing: #5fe08f;
   --shadow: none;
   --rule: #3d5047;
   --seal: #e07a5f;
@@ -125,11 +140,11 @@ html, body { font-family: var(--font-body); }
 
 /* Ratings: Good is a jade seal, top rating vermilion, the rest outlined */
 .rating { border-radius: 2px; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em; padding: 0.08rem 0.5rem; }
-.rating-good { background: var(--accent); border-color: var(--accent); color: var(--bg-card); }
-.rating-fair { color: var(--warn); border-color: currentColor; }
-.rating-poor { color: var(--danger); }
-.rating-flat { color: var(--text-dim); }
-.rating-firing, :root[data-theme="light"] .rating-firing { background: var(--seal); border-color: var(--seal); color: #fff8f0; border-radius: 2px; }
+.rating-good { background: var(--rate-good); border-color: var(--rate-good); color: #fff; }
+.rating-fair { color: var(--rate-fair); border-color: currentColor; }
+.rating-poor { color: var(--rate-poor); }
+.rating-flat { color: var(--rate-flat); }
+.rating-firing, :root[data-theme="light"] .rating-firing { background: var(--rate-firing); border-color: var(--rate-firing); color: #fff; border-radius: 2px; }
 .now-card .now-title .rating { font-size: 0.8rem; vertical-align: 3px; }
 
 /* Section bars: a short bamboo segment, mincho title, dashed rules */
@@ -162,7 +177,11 @@ html, body { font-family: var(--font-body); }
 .data-block th { color: var(--text-dim); letter-spacing: 0.04em; }
 .data-block td, .buoy-history-table td { border-bottom-style: dashed; }
 .buoy-trend b { color: var(--accent); }
-.call-offshore { color: var(--accent-2); }
+/* Offshore/cross/onshore in prose take the same traffic light as the bars,
+   so the word and the bar never disagree. */
+.call-offshore { color: var(--rate-good); }
+.call-onshore { color: var(--rate-poor); }
+.call-cross-shore, .call-light { color: var(--rate-fair); }
 .source-note { color: var(--text-dim); }
 
 /* Forecast Check page */
@@ -198,8 +217,8 @@ button.outlook-day[aria-expanded="true"] .od-more { transform: rotate(-135deg); 
 .odc-grid { stroke: var(--border); stroke-width: 1; }
 .odc-t { font: 10px var(--font-body); fill: var(--text-dim); }
 .odc-bar { rx: 2; }
-.odc-flat { fill: var(--text-dim); opacity: .5; } .odc-poor { fill: var(--danger); } .odc-fair { fill: var(--warn); } .odc-good { fill: var(--accent); } .odc-firing { fill: var(--seal); }
-.odc-arrow { fill: var(--text-dim); } .odc-arrow.call-offshore { fill: var(--accent-2); } .odc-arrow.call-onshore { fill: var(--danger); } .odc-arrow.call-cross-shore, .odc-arrow.call-light { fill: var(--warn); }
+.odc-flat { fill: var(--rate-flat); opacity: .55; } .odc-poor { fill: var(--rate-poor); } .odc-fair { fill: var(--rate-fair); } .odc-good { fill: var(--rate-good); } .odc-firing { fill: var(--rate-firing); }
+.odc-arrow { fill: var(--text-dim); } .odc-arrow.call-offshore { fill: var(--rate-good); } .odc-arrow.call-onshore { fill: var(--rate-poor); } .odc-arrow.call-cross-shore, .odc-arrow.call-light { fill: var(--rate-fair); }
 .odc-per { font: 700 10px var(--font-body); fill: var(--text); }
 .odc-dir { font: 700 10px var(--font-body); fill: var(--text); }
 .od-foot { margin: 0; font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
@@ -254,8 +273,8 @@ button.outlook-day[aria-expanded="true"] .od-more { transform: rotate(-135deg); 
 .fd-blk { opacity: .75; }
 /* Wind bars take the same offshore/onshore colours as the arrows. */
 .fd-wind { fill: var(--text-dim); }
-.fd-wind.call-offshore { fill: var(--accent-2); }
-.fd-wind.call-onshore { fill: var(--danger); }
-.fd-wind.call-cross-shore, .fd-wind.call-light { fill: var(--warn); }
+.fd-wind.call-offshore { fill: var(--rate-good); }
+.fd-wind.call-onshore { fill: var(--rate-poor); }
+.fd-wind.call-cross-shore, .fd-wind.call-light { fill: var(--rate-fair); }
 /* Blocks that have already passed stay readable but recede. */
 .fd-past { opacity: .4; }

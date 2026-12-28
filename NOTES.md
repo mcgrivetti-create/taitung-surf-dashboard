@@ -239,3 +239,34 @@ Two charts under the 5-day strip (`renderFiveDayCharts` in `js/app.js`,
 - Caveat accepted at build time: these sit in the always-visible top region,
   which cuts against the 2026-10-13 "too much info" reorganisation. Move
   them into a collapsed section if the page starts to feel long.
+
+### Traffic-light ratings (2026-12-28)
+
+Owner found the chart colours hard to read. The cause was real, not taste:
+`--danger` (Poor) was `#a8452f` and `--seal` (Firing) was `#c8553d` — two
+near-identical red-browns for the **worst** and **best** ratings, so the best
+rating looked like a warning. Good `#2f6b4f` and offshore `#2f7a52` were two
+indistinguishable greens as well.
+
+One scale now, `--rate-*` in `css/theme.css`, used by the chart bars, the
+wind arrows, the rating pills and the offshore/onshore words in prose, so a
+rating means one colour everywhere:
+
+| | light | night mist |
+| --- | --- | --- |
+| Flat | `#9aa8a0` grey | `#6d7f76` |
+| Poor | `#c0392b` red | `#e9907a` |
+| Fair | `#d4a017` yellow | `#e8c766` |
+| Good | `#2e8b57` green | `#7fc49b` |
+| Firing | `#1faa4d` brighter green | `#5fe08f` |
+
+Wind keeps the same three: offshore green, cross-shore yellow, onshore red.
+
+Two deliberate departures from a strict three-colour traffic light:
+- **Flat stays grey, not red.** Flat and Poor are different situations — a
+  red bar at 0.2 m shouts about nothing. Grey recedes.
+- **Firing is a brighter green than Good**, so the rare "Drop everything"
+  day still jumps out instead of merging into an ordinary good one.
+
+Hues are tuned to Mountain Mist rather than pure traffic-light values.
+Colour-blind accommodation was considered and declined by the owner.
