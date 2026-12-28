@@ -14,7 +14,7 @@
      query to pull a fresh index.html. The sessionStorage guard means a
      mismatch can never cause more than one reload per session, so a
      forgotten version bump degrades to one wasted reload, not a loop. */
-  var ASSET_VERSION = "2026-12-02b";
+  var ASSET_VERSION = "2026-12-28a";
   var RELOAD_GUARD = "surf-asset-reload";
 
   (function selfHealStaleAssets() {
@@ -1742,8 +1742,10 @@
     Promise.all([getData("buoy"), getData("stations-history"), getData("tide"), getData("astronomy").catch(function () { return null; }),
       getData("openwave"), getData("coastal").catch(function () { return null; }),
       getData("ecmwf").catch(function () { return null; }), getData("gfs-wave").catch(function () { return null; }),
-      getData("phase3-stats").catch(function () { return null; }), getData("township").catch(function () { return null; })])
-      .then(function (r) { renderNowCard(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]); }).catch(function (e) { console.error(e); });
+      getData("phase3-stats").catch(function () { return null; }), getData("township").catch(function () { return null; }),
+      getData("buoy-site-forecasts").catch(function () { return null; }), getData("coastal-chenggong").catch(function () { return null; }),
+      getData("tide-extrema").catch(function () { return null; })])
+      .then(function (r) { renderNowCard(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], { forecasts: r[10], coastal: r[11], turns: r[12] }); }).catch(function (e) { console.error(e); });
     Promise.all([getData("openwave"), getData("ecmwf").catch(function () { return null; }), getData("gfs-wave").catch(function () { return null; }), getData("coastal").catch(function () { return null; })])
       .then(function (r) { renderForecastSummary(r[0], r[1], r[2], r[3]); }).catch(function () { setSummary("forecasts", "Wave forecasts, models and maps"); });
     Promise.all([getData("tide"), getData("phase3-live").catch(function () { return null; })])
@@ -2011,8 +2013,103 @@
     return { level: "maybe", text: "Maybe offshore early · ECMWF" };
   }
 
+  /* ---------- CG Alert (2026-12-25) ----------
+     "Might Chenggong break?" The rule, and where each number in it comes
+     from, is in js/cg-rule.js. Three places show it: a full-width cell at the
+     top of Right now (what the Chenggong buoy says now, else a heads-up from
+     the Longdong / Hualien buoys, else the next forecast window), a tag on
+     each 5-day row, and a line in the day detail. Nothing shows when nothing
+     is likely. */
+  function cgPrepare(cgData, tide) {
+    if (!window.CGRule || !cgData) return null;
+    try {
+      var site = cgData.forecasts && cgData.forecasts.sites && cgData.forecasts.sites["46761F"], m = site && site.models;
+      if (!m) return null;
+      var mk = function (n) {
+        return ((m[n] && m[n].series) || []).map(function (r) { return { t: Date.parse(r.targetTime), h: num(r.waveHeight), p: num(r.wavePeriod), d: num(r.waveDirectionDeg) }; });
+      };
+      var cwa = coastalSeries(cgData.coastal).filter(function (p) { return p.h !== null; }).map(function (p) { return { t: p.t, h: p.h, p: p.p }; });
+      var cons = CGRule.consensus({ open_meteo: mk("open_meteo"), ecmwf: mk("ecmwf"), gfs_wave: mk("gfs_wave"), cwa: cwa });
+      // Tide turns: Chenggong's own prediction where the logger has it, Donghe's after that.
+      var pts = ((cgData.turns && cgData.turns.points) || []).map(function (p) { return { t: Date.parse(p.t), h: p.h }; });
+      var lastPt = pts.length ? pts[pts.length - 1].t : 0;
+      var turns = pts.concat(tideExtrema(tide).filter(function (e) { return e.t > lastPt; }).map(function (e) { return { t: e.t, h: e.h }; }))
+        .sort(function (a, b) { return a.t - b.t; });
+      return cons.length ? { cons: cons, turns: turns } : null;
+    } catch (e) { console.error(e); return null; }
+  }
+  function cgDayAlert(cg, k, ad, now) {
+    var light = ad && ad.civilTwilightBegin && ad.civilTwilightEnd
+      ? [Date.parse(k + "T" + ad.civilTwilightBegin + ":00+08:00"), Date.parse(k + "T" + ad.civilTwilightEnd + ":00+08:00")]
+      : [Date.parse(k + "T06:00:00+08:00"), Date.parse(k + "T18:00:00+08:00")];
+    var r = CGRule.dayAlert(cg.cons, cg.turns, light, k, dayKey);
+    if (r && k === dayKey(now)) {
+      r.windows = r.windows.filter(function (w) { return w.b > now; });   // today: windows already gone don't count
+      r.tideBlocked = !r.windows.length;
+    }
+    return r;
+  }
+  function cgLevelWord(l) { return l === "likely" ? "Likely" : l === "possible" ? "Possible" : "Heads-up"; }
+  function cgWindowText(w) { return fmtHMx.format(w.a) + "–" + fmtHMx.format(w.b); }
+  function cgWinList(r, detail) {
+    return r.windows.map(function (w) {
+      return cgWindowText(w) + (detail ? " (" + n1(w.h) + " m @ " + n1(w.T) + " s from " + degToCompass(w.d) + (w.level === "possible" ? ", smaller" : "") + ")" : "");
+    }).join(" · ");
+  }
+  function cgRowTag(r) {
+    if (!r) return "";
+    return '<span class="od-cg od-cg-' + r.level + '" title="Peak ' + n1(r.peak.h) + " m @ " + n1(r.peak.T) + " s from " + degToCompass(r.peak.d) + '"><b>CG Alert</b> · ' +
+      cgLevelWord(r.level) + (r.windows.length ? " · best " + cgWindowText(r.windows[0]) + (r.windows.length > 1 ? " +" + (r.windows.length - 1) : "") : " · no mid-tide daylight") + "</span>";
+  }
+  function cgDetailHtml(r) {
+    if (!r) return "";
+    var pk = r.peak;
+    return '<p class="od-cg-detail"><b>CG Alert · ' + cgLevelWord(r.level) + "</b> " +
+      (r.windows.length ? "Best windows (daylight, mid tide): " + cgWinList(r, true) + ". " : "No daylight hour on a mid tide has enough swell. ") +
+      "The day's peak is " + n1(pk.h) + " m @ " + n1(pk.T) + " s from " + degToCompass(pk.d) + ", which counts as " + n1(pk.e) +
+      " m once angle and period are weighed. Median of four forecasts, corrected to the Chenggong buoy, and they can still run ~20% high, so confirm with the buoy reading before you go." +
+      (r.big ? " Big swell: the rule hasn't been tested above about 4.5 m." : "") + "</p>";
+  }
+  function renderCgNow(buoy, cg, days, tide, now) {
+    var el = document.getElementById("cgAlert");
+    if (!el || !window.CGRule) return;
+    function station(id, name) {
+      var st = ((buoy && buoy.records && buoy.records.Stations) || []).filter(function (x) { return x.StationID === id; })[0];
+      var r = st && (st.Readings || []).filter(function (x) { return num(x.WaveHeight) !== null && num(x.WavePeriod) !== null && num(x.WaveDirection) !== null; }).pop();
+      return r ? { name: name, t: Date.parse(r.DateTime), h: num(r.WaveHeight), T: num(r.WavePeriod), d: num(r.WaveDirection) } : null;
+    }
+    var cgR = station("46761F", "Chenggong"), ups = [station("46694A", "Longdong"), station("46699A", "Hualien")].filter(Boolean);
+    if (cgR && now - cgR.t > 4 * 3600000) cgR = null;   // the buoy posts ~1.5 h late; older than 4 h is a gap, not a reading
+    var turns = cg ? cg.turns : tideExtrema(tide).map(function (e) { return { t: e.t, h: e.h }; });
+    var s = CGRule.nowAlert(cgR, ups, turns, now), level = null, html = "";
+    if (s && s.kind === "now") {
+      var c = s.cg, tt = s.tide;
+      var tideTxt = tt.mid ? "mid tide until " + fmtHMx.format(tt.until) : tt.from ? "not mid tide, mid again " + fmtHMx.format(tt.from) : "";
+      level = s.level;
+      html = "<b>" + cgLevelWord(s.level) + " now</b>" + '<span class="now-s" title="Height counted up or down for the swell\'s angle and period (rule in js/cg-rule.js)">Chenggong ' + n1(c.h) + " m @ " + n1(c.T) + " s from " + degToCompass(c.d) +
+        " (counts as " + n1(s.e) + " m)" + (tideTxt ? " · " + tideTxt : "") + " · " + fmtHMx.format(c.t) + (s.big ? " · big swell, rule untested" : "") + "</span>";
+    } else if (s && s.kind === "upstream") {
+      level = "headsup";
+      html = "<b>Heads-up</b>" + '<span class="now-s">' + s.up.name + " " + n1(s.up.h) + " m @ " + n1(s.up.T) + " s from " + degToCompass(s.up.d) +
+        (s.weak ? " (" + s.other.name + " only " + n1(s.other.h) + " m, a weaker signal)" : "") + " · Chenggong has followed within " + CGRule.P.up.leadText + " · " + fmtHMx.format(s.up.t) + "</span>";
+    } else if (cg) {
+      for (var i = 0; i < 2 && !level; i++) {
+        var k = dayKey(now + i * 86400000), r = cgDayAlert(cg, k, days[k], now);
+        if (r) {
+          level = r.level;
+          html = "<b>" + cgLevelWord(r.level) + (i === 0 ? " today" : " tomorrow") + "</b>" + '<span class="now-s">Forecast peak ' + n1(r.peak.h) + " m @ " + n1(r.peak.T) + " s from " + degToCompass(r.peak.d) +
+            (r.windows.length ? " · best windows (mid tide): " + cgWinList(r, false) : " · no mid-tide daylight") + "</span>";
+        }
+      }
+    }
+    if (!level) { el.hidden = true; return; }
+    el.hidden = false;
+    el.className = "now-cell cg-alert cg-" + level;
+    el.querySelector(".now-v").innerHTML = html;
+  }
+
   /* ---------- Right now + next 3 days ---------- */
-  function renderNowCard(buoy, stations, tide, astro, ow, coastal, ec, gw, stats, township) {
+  function renderNowCard(buoy, stations, tide, astro, ow, coastal, ec, gw, stats, township, cgData) {
     var now = Date.now();
     function cell(id, html) { var el = document.getElementById(id); if (el) el.querySelector(".now-v").innerHTML = html; }
     // Waves: the Chenggong buoy (closest to Donghe) and, beside it since
@@ -2069,7 +2166,8 @@
     // from CWA's coastal forecast while it covers the day (3 days), ECMWF's
     // after that, marked as model wind. Each row opens into a day detail.
     var waves = openWaveSeries(ow), cwaWind = coastalSeries(coastal), ecWind = ecmwfSeries(ec), cards = [];
-    var ctx = { waves: waves, cwa: cwaWind, ec: ecWind, gw: gw, tideEx: tideExtrema(tide), astro: days, stats: stats, township: township, now: now };
+    var ctx = { waves: waves, cwa: cwaWind, ec: ecWind, gw: gw, tideEx: tideExtrema(tide), astro: days, stats: stats, township: township, now: now, cgDays: {} };
+    var cg = cgPrepare(cgData, tide);   // CG Alert inputs (2026-12-25), null if the files didn't load
     for (var i = 0; i < 5; i++) {
       var k = dayKey(now + i * 86400000);
       var cwaDay = cwaWind.filter(function (p) { var hr = hourOf(p.t); return dayKey(p.t) === k && hr >= 6 && hr <= 18 && p.s !== null; });
@@ -2092,6 +2190,8 @@
       var bw = bestWindow(scores, now);
       // No Best window for today (user's choice 2026-10-14); the day's rating still shows.
       var bwTxt = bw && i > 0 ? '<span class="od-best" title="' + escapeHtml(bestWindowText(bw)) + '">' + (bw.past ? "Best was " : "Best window ") + (bw.a < bw.b ? fmtHMx.format(bw.a) + "–" + fmtHMx.format(bw.b + 3600000) : "~" + fmtHMx.format(bw.top.t)) + "</span>" : "";
+      var cgd = cg && cgDayAlert(cg, k, days[k], now);
+      ctx.cgDays[k] = cgd;
       var earlyTxt = early && !(i === 0 && hourOf(now) >= 9) ? '<span class="od-off od-off-' + early.level + '">' + early.text + "</span>" : "";
       var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : fmtWeekday.format(now + i * 86400000);
       var detailId = "od-detail-" + i;
@@ -2100,10 +2200,11 @@
         '<span class="od-h">' + n1(hMin) + (n1(hMax) !== n1(hMin) ? "–" + n1(hMax) : "") + " m" +
         (pMin !== null ? ' <span class="per">@ ' + Math.round(pMin) + (Math.round(pMax) !== Math.round(pMin) ? "–" + Math.round(pMax) : "") + " s</span>" : "") + "</span>" +
         (lpTag ? '<span class="od-lp od-lp-' + lpTag.level + '" title="' + escapeHtml(lpTag.why) + '">' + lpTag.text + "</span>" : "") +
-        '<span class="od-w">' + windTxt + (modelWind ? ' <span class="od-model">model wind · less certain</span>' : "") + "</span>" + earlyTxt + bwTxt +
+        '<span class="od-w">' + windTxt + (modelWind ? ' <span class="od-model">model wind · less certain</span>' : "") + "</span>" + earlyTxt + bwTxt + cgRowTag(cgd) +
         '<span class="od-more" aria-hidden="true"></span></button>' +
         '<div class="od-detail" id="' + detailId + '" hidden>' + dayDetailHtml(ctx, i, k, scores, bw, modelWind) + "</div></div>");
     }
+    renderCgNow(buoy, cg, days, tide, now);
     var ol = document.getElementById("outlook");
     if (ol) {
       var openIdx = ol.querySelector('.outlook-day[aria-expanded="true"]');
@@ -2199,6 +2300,7 @@
         (turn ? '<div class="od-row"><span class="od-lbl">Tide</span><span>' + (turn.high ? "High " : "Low ") + fmtHMx.format(turn.t) + " (" + Math.round(turn.h) + " cm)</span></div>" : "") +
         "</div>";
     }).join("") + "</div>";
+    html += cgDetailHtml(ctx.cgDays && ctx.cgDays[k]);
     html += dayChartSvg(ctx, k, scores, i > 0 ? bw : null, modelWind ? ctx.ec : ctx.cwa);
     // Footer: tide turns, sun, rain chance, models.
     var turns = ctx.tideEx.filter(function (e) { return dayKey(e.t) === k; }).map(function (e) { return (e.high ? "High " : "Low ") + fmtHMx.format(e.t) + " (" + Math.round(e.h) + " cm)"; });

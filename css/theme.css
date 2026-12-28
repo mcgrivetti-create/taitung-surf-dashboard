@@ -226,3 +226,17 @@ button.outlook-day[aria-expanded="true"] .od-more { transform: rotate(-135deg); 
 .wind-line { margin: 0.7rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--text); }
 .wind-line-k { font-family: var(--font-display); font-weight: 800; margin-right: 0.2rem; }
 .wind-line-t { color: var(--text-dim); font-size: 0.8rem; white-space: nowrap; }
+
+/* CG Alert (2026-12-25): full-width cell in Right now plus a tag on the 5-day rows. */
+.cg-alert { grid-column: 1 / -1; border-left: 4px solid var(--cg, var(--accent)); padding-left: 0.6rem; }
+.cg-alert .now-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; }
+.cg-alert .now-v b { color: var(--cg, var(--accent)); font-family: var(--font-display); font-weight: 800; }
+.cg-alert .now-s { font-size: 0.85rem; color: var(--text); font-weight: 400; }
+.cg-likely { --cg: var(--accent-2); }
+.cg-possible { --cg: var(--warn); }
+.cg-headsup { --cg: var(--accent); }
+.od-cg { justify-self: start; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 0.05rem 0.55rem; margin: 0.1rem 0; border: 1px solid var(--accent); color: var(--accent); }
+.od-cg-likely { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg-card); }
+.od-cg-possible { border-color: var(--warn); color: var(--warn); }
+
+.od-cg-detail { margin: 0 0 0.6rem; font-size: 0.86rem; line-height: 1.45; }

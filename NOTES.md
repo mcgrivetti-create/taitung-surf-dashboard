@@ -162,3 +162,53 @@ Accuracy history.
 - Mock-ups: waves https://claude.ai/artifact/TF5Wq5KcUBy3vWpnp7AiSP,
   tide https://claude.ai/artifact/9PxXp7Tz3YUqJnnKwDj14c, offshore mornings
   https://claude.ai/artifact/HSJ8HoBr8hNZ9bNGzagjMA
+
+## CG Alert (2026-12-25) — "might Chenggong break?"
+Owner's request: combine the Chenggong buoy, Longdong (46694A) and Hualien
+(46699A) buoys and the forecasts into one rule; show a **"CG Alert"** in Right
+now and on the 5-day rows. Rule lives in `js/cg-rule.js` (UMD, testable in
+Node); UI in `cgPrepare / cgDayAlert / renderCgNow / cgRowTag / cgDetailHtml`
+in `js/app.js`. Hidden when nothing is likely. Never call it "Primo".
+- Owner's facts: last Sunday's size (buoy ≈3.0 m, 6.3–7 s, 58–63°) was the
+  minimum; better angle (further E of N) and longer period wrap more; works
+  on mid tides = outside ±1.5 h of dead high/low; his window is 6–8 am.
+- Effective height E = H × angle factor (+1 %/° from 60°, direction capped at
+  70°, clamp 0.85–1.10) × period factor (+6 %/s from 6.6 s, clamp 0.90–1.15).
+  **Likely E ≥ 2.9 m, Possible E ≥ 2.5 m**, ≥ 3 forecast hours in the day.
+  The alert level ignores tide and daylight (owner, 12-25). Tide only picks the
+  "best windows": civil-twilight daylight on a mid tide with E ≥ 2.5 (Likely
+  and smaller Possible windows both listed).
+- Forecast = median of Open-Meteo, ECMWF, GFS-Wave, CWA coastal, each corrected
+  to the Chenggong buoy (NE regime, lead 24): OM H×1.04 T×0.82 dir−1; ECMWF
+  H×0.71 T×0.77 dir+14; GFS H×0.95 T×0.70 dir+12; CWA H×0.78 T×0.89.
+- Upstream heads-up: Longdong or Hualien ≥ 3.0 m, ≥ 6.3 s, 20–90°, reading
+  < 6 h old; Chenggong followed by about 8–11 h in the three NE events.
+  Typhoon swell / Longdong-only readings gave false alarms (3 of 12 followed).
+- Backtest: replay of Dec 19–22 reproduces "best window = Sunday afternoon into
+  evening" (E 2.55 at 09:00 → 3.0+ from 15:00; Monday ≤ 2.4). Forecast hindcast,
+  80 days, lead 24, pred ≥ 2.5: 8 hits / 2 false / 4 misses.
+- Caveat: coefficients are judgment from one weekend plus log fits. Re-tune
+  once the Phase 4 session log has real breaks. Untested above ~4.5 m (flagged).
+
+### CG Alert update (2026-12-26), corrected 2026-12-28
+Dec 26: forecast said 3.3 m / E 3.2 at 6 am; buoy read 2.4 m @ 6.4 s / E 2.6 at
+06:00 and 2.2–2.6 m all day, peaking 3.7 m at 02:00 (dark). I first took it as a
+no-break and raised thresholds. **Owner then reported it broke and was fun 6:00–7:30**
+(the alert's 06:09–06:43 window), so those raises were reverted: Possible 2.5,
+Likely 2.9 (buoy and forecast). Kept: day level counts daylight hours only; the
+detail line says forecasts can run ~20% high, confirm with the buoy.
+- E 2.5–2.6 at dawn breaks (fun). E 2.2 (08:00) and 2.0–2.2 (afternoon) did not.
+- It was fun until 07:30, ~45 min inside the owner's "±1.5 h of high" cutoff
+  (high 08:13). One observation; the 1.5 h rule may be a bit conservative on the
+  rising tide. Log sessions before changing it.
+- Models Dec 26: Open-Meteo 2.4 m (right), GFS 3.1, ECMWF 4.1, CWA 4.4+. Refit:
+  factors barely move (OM x1.03, ECMWF x0.69, GFS x0.89, CWA x0.76).
+- Hualien read 3.3–3.8 m all day while Chenggong was 2.4; Longdong tracked. Over
+  the season both correlate with Chenggong equally (0.66/0.67), so upstream stays.
+
+### CG Alert scope (2026-12-26)
+Owner decision: the rule stays as it is for now (no NE-only gating). A separate
+**typhoon rule** comes next typhoon season, built from the **Oct 7–8** typhoon
+swell. Facts to start from: Oct 7 at Chenggong was 2.6–3.5 m, 7.8–9.1 s, 63–80°
+in daylight (longer period than NE-monsoon events, which run 5.8–7.5 s), and the
+24 h forecast peaked at E 2.6 against 4.4 observed, so the current rule misses it.
