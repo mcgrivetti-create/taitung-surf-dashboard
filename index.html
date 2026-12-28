@@ -18,13 +18,13 @@
 <meta http-equiv="Pragma" content="no-cache">
 <!-- ?v= is a cache-buster for the assets themselves. Bump it, ASSET_VERSION
      in js/app.js, and version.json together on any css/js change. -->
-<link rel="stylesheet" href="css/style.css?v=2026-12-28a">
-<link rel="stylesheet" href="css/map.css?v=2026-12-28a">
+<link rel="stylesheet" href="css/style.css?v=2026-12-28b">
+<link rel="stylesheet" href="css/map.css?v=2026-12-28b">
 <!-- Mountain Mist theme (2026-10-14): fonts + css/theme.css, layered over style.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/theme.css?v=2026-12-28a">
+<link rel="stylesheet" href="css/theme.css?v=2026-12-28b">
 </head>
 <body>
 <!-- Compact sticky header: title on one line with the data age under it,
@@ -100,6 +100,9 @@
     <p class="wind-line" id="windLine" hidden></p>
     <h2 class="now-title now-title-sub">Next 5 days <span class="now-hint">· tap a day for detail</span></h2>
     <div class="outlook" id="outlook"><p class="loading">Loading…</p></div>
+    <!-- 5-day bar charts (2026-12-28): wave height and Donghe wind, three bars a
+         day (Dawn/Midday/Evening). Built by renderFiveDayCharts in js/app.js. -->
+    <div class="five-day-charts" id="fiveDayCharts" hidden></div>
   </section>
 
   <!-- Every section below starts collapsed (by choice — the page should read
@@ -366,8 +369,8 @@
 </footer>
 
 <!-- cg-rule.js defines window.CGRule and must load before app.js uses it. -->
-<script src="js/cg-rule.js?v=2026-12-28a"></script>
-<script src="js/app.js?v=2026-12-28a"></script>
-<script src="js/map.js?v=2026-12-28a"></script>
+<script src="js/cg-rule.js?v=2026-12-28b"></script>
+<script src="js/app.js?v=2026-12-28b"></script>
+<script src="js/map.js?v=2026-12-28b"></script>
 </body>
 </html>

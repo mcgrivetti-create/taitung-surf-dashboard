@@ -14,7 +14,7 @@
      query to pull a fresh index.html. The sessionStorage guard means a
      mismatch can never cause more than one reload per session, so a
      forgotten version bump degrades to one wasted reload, not a loop. */
-  var ASSET_VERSION = "2026-12-28a";
+  var ASSET_VERSION = "2026-12-28b";
   var RELOAD_GUARD = "surf-asset-reload";
 
   (function selfHealStaleAssets() {
@@ -2205,6 +2205,7 @@
         '<div class="od-detail" id="' + detailId + '" hidden>' + dayDetailHtml(ctx, i, k, scores, bw, modelWind) + "</div></div>");
     }
     renderCgNow(buoy, cg, days, tide, now);
+    renderFiveDayCharts(ctx);   // 5-day wave + wind bar charts (2026-12-28)
     var ol = document.getElementById("outlook");
     if (ol) {
       var openIdx = ol.querySelector('.outlook-day[aria-expanded="true"]');
@@ -2349,6 +2350,143 @@
     var hs = vals.map(function (v) { return v[1]; }), lo = Math.min.apply(null, hs), hi = Math.max.apply(null, hs);
     return "Models " + (hi - lo <= 0.3 ? "agree" : hi - lo <= 0.6 ? "differ a little" : "split") + " (" + vals.map(function (v) { return v[0] + " " + n1(v[1]); }).join(", ") + " m)";
   }
+  /* ---------- 5-day bar charts (2026-12-28) ----------
+     Two charts under the 5-day strip: wave height and Donghe wind, three
+     bars a day (the same Dawn / Midday / Evening blocks the day details
+     use, so the two never disagree).
+
+     Both reuse the day chart's vocabulary rather than inventing a second
+     one: wave bars take the rating colours, the period is printed on the
+     bar, and direction is an arrow under it rotated the same way (pointing
+     where the swell or wind is going). Wind bars are coloured by the
+     offshore call, so an offshore dawn is visible without reading a number.
+     No colour key, per the 2026-10-14 decision. */
+  var DAY_BLOCKS = [["Dawn", 5, 9], ["Midday", 9, 15], ["Evening", 15, 19]];
+
+  // Directions must be averaged as vectors: the plain mean of 350° and 10°
+  // is 180°, i.e. exactly backwards.
+  function meanDir(dirs) {
+    var xs = 0, ys = 0, n = 0;
+    dirs.forEach(function (d) {
+      if (d === null || d === undefined || !isFinite(d)) return;
+      xs += Math.cos(d * Math.PI / 180); ys += Math.sin(d * Math.PI / 180); n++;
+    });
+    if (!n) return null;
+    return (Math.atan2(ys / n, xs / n) * 180 / Math.PI + 360) % 360;
+  }
+
+  function fiveDayBlocks(ctx) {
+    var out = [];
+    for (var i = 0; i < 5; i++) {
+      var k = dayKey(ctx.now + i * 86400000);
+      // Same source choice as the row above: CWA while it reaches the day,
+      // ECMWF after that.
+      var cwaDay = ctx.cwa.filter(function (p) { var hr = hourOf(p.t); return dayKey(p.t) === k && hr >= 6 && hr <= 18 && p.s !== null; });
+      var wind = (!cwaDay.length && i > 0) ? ctx.ec : ctx.cwa;
+      var ad = ctx.astro[k];
+      var scores = dayScores(ctx.waves, wind, k, ad && ad.civilTwilightBegin && ad.civilTwilightEnd ? [ad.civilTwilightBegin, ad.civilTwilightEnd] : ["06:00", "18:00"]);
+      DAY_BLOCKS.forEach(function (b, bi) {
+        var inBlock = function (p) { var hr = hourOf(p.t); return dayKey(p.t) === k && hr >= b[1] && hr < b[2]; };
+        var w = ctx.waves.filter(function (p) { return inBlock(p) && p.h !== null; });
+        var dw = wind.filter(function (p) { return inBlock(p) && p.s !== null; });
+        var sc = scores.filter(inBlock);
+        var end = Date.parse(k + "T" + String(b[2]).padStart(2, "0") + ":00:00+08:00");
+        out.push({
+          dayIdx: i, blockIdx: bi, k: k, label: b[0],
+          first: bi === 0,
+          past: end <= ctx.now,
+          h: w.length ? mean(w.map(function (p) { return p.h; })) : null,
+          p: w.length ? mean(w.map(function (p) { return p.p; }).filter(function (v) { return v !== null; })) : null,
+          swellDir: meanDir(w.map(function (p) { return p.d; })),
+          score: sc.length ? Math.max.apply(null, sc.map(function (p) { return p.s; })) : null,
+          kt: dw.length ? kt(mean(dw.map(function (p) { return p.s; }))) : null,
+          windDir: meanDir(dw.map(function (p) { return p.d; })),
+          modelWind: wind === ctx.ec,
+        });
+      });
+    }
+    return out;
+  }
+
+  function ratingClass(s) {
+    return s === null ? "flat" : s <= 1 ? "flat" : s <= 3 ? "poor" : s <= 5 ? "fair" : s <= 6 ? "good" : "firing";
+  }
+
+  // One chart. `kind` is "wave" or "wind"; the two differ only in what the
+  // bar height, colour and labels come from.
+  function fiveDayChartSvg(blocks, kind) {
+    var vals = blocks.map(function (b) { return kind === "wave" ? b.h : b.kt; }).filter(function (v) { return v !== null && isFinite(v); });
+    if (!vals.length) return "";
+    var W = 320, H = 132, x0 = 20, x1 = W - 6, top = 16, base = 84;
+    var vMax = kind === "wave"
+      ? Math.max(1, Math.ceil(Math.max.apply(null, vals) * 2) / 2)
+      : Math.max(10, Math.ceil(Math.max.apply(null, vals) / 5) * 5);
+    var Y = function (v) { return base - (v / vMax) * (base - top); };
+    var gw = (x1 - x0) / 5, bw = gw / 3 * 0.62;
+    var s = '<svg class="fd-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+      (kind === "wave" ? "Wave height, period and swell direction" : "Donghe wind speed and direction") + ' for each of the next five days, morning, midday and evening">';
+
+    var step = kind === "wave" ? (vMax > 3 ? 1 : 0.5) : (vMax > 20 ? 10 : 5);
+    for (var g = 0; g <= vMax + 1e-9; g += step) {
+      s += '<line class="odc-grid" x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/>' +
+        '<text class="odc-t" x="' + (x0 - 5) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (kind === "wave" ? g : Math.round(g)) + "</text>";
+    }
+
+    blocks.forEach(function (b) {
+      var v = kind === "wave" ? b.h : b.kt;
+      var cx = x0 + b.dayIdx * gw + (b.blockIdx + 0.5) * (gw / 3);
+      if (b.first && b.dayIdx > 0) s += '<line class="fd-sep" x1="' + (x0 + b.dayIdx * gw) + '" x2="' + (x0 + b.dayIdx * gw) + '" y1="' + (top - 6) + '" y2="' + (base + 20) + '"/>';
+      if (v === null || !isFinite(v)) return;
+      var call = kind === "wind" ? (windCallDonghe(b.kt / 1.94384, b.windDir) || "light") : null;
+      var cls = kind === "wave" ? "odc-" + ratingClass(b.score) : "fd-wind call-" + call.split(" ")[0];
+      var dir = kind === "wave" ? b.swellDir : b.windDir;
+      var tip = b.label + " " + fmtDayShort.format(Date.parse(b.k + "T12:00:00+08:00")).replace(/^\w+, /, "") + " · " +
+        (kind === "wave"
+          ? n1(b.h) + " m" + (b.p !== null ? " @ " + n1(b.p) + " s" : "") + (dir !== null ? " from " + degToCompass(dir) : "")
+          : Math.round(b.kt) + " kt" + (dir !== null ? " from " + degToCompass(dir) : "") + " · " + call + (b.modelWind ? " · model wind" : ""));
+      s += '<rect class="odc-bar ' + cls + (b.past ? " fd-past" : "") + '" x="' + (cx - bw / 2) + '" y="' + Y(v) + '" width="' + bw + '" height="' + Math.max(1, base - Y(v)) + '"><title>' + escapeHtml(tip) + "</title></rect>";
+      // Wave: the period on the bar, same as the day chart. Wind: the knots.
+      var lab = kind === "wave" ? (b.p !== null ? Math.round(b.p) : "") : Math.round(b.kt);
+      if (lab !== "") s += '<text class="odc-per' + (b.past ? " fd-past" : "") + '" x="' + cx + '" y="' + (Y(v) - 3) + '" text-anchor="middle">' + lab + "</text>";
+      // Direction arrow below the axis, pointing where it is heading.
+      if (dir !== null) {
+        s += '<g transform="translate(' + cx + " " + (base + 13) + ") rotate(" + (dir + 180) + ')"><path class="odc-arrow' +
+          (kind === "wind" ? " call-" + call.split(" ")[0] : "") + (b.past ? " fd-past" : "") + '" d="M0 -6 L3 2 L0 0.6 L-3 2 Z"/></g>';
+      }
+    });
+
+    // Day names under each group, and the block initials under the first day.
+    blocks.filter(function (b) { return b.blockIdx === 1; }).forEach(function (b) {
+      var cx = x0 + b.dayIdx * gw + gw / 2;
+      var label = b.dayIdx === 0 ? "Today" : b.dayIdx === 1 ? "Tmrw" : fmtWeekday.format(Date.parse(b.k + "T12:00:00+08:00"));
+      s += '<text class="fd-day" x="' + cx + '" y="' + (base + 30) + '" text-anchor="middle">' + escapeHtml(label) + "</text>";
+    });
+    blocks.filter(function (b) { return b.dayIdx === 0; }).forEach(function (b) {
+      var cx = x0 + (b.blockIdx + 0.5) * (gw / 3);
+      s += '<text class="odc-t fd-blk" x="' + cx + '" y="' + (H - 2) + '" text-anchor="middle">' + b.label.charAt(0) + "</text>";
+    });
+    s += '<text class="odc-t" x="2" y="' + (top - 6) + '">' + (kind === "wave" ? "m" : "kt") + "</text>";
+    return s + "</svg>";
+  }
+
+  function renderFiveDayCharts(ctx) {
+    var el = document.getElementById("fiveDayCharts");
+    if (!el) return;
+    try {
+      var blocks = fiveDayBlocks(ctx);
+      var wave = fiveDayChartSvg(blocks, "wave"), wind = fiveDayChartSvg(blocks, "wind");
+      if (!wave && !wind) { el.hidden = true; return; }
+      var anyModel = blocks.some(function (b) { return b.modelWind && b.kt !== null; });
+      el.hidden = false;
+      el.innerHTML =
+        '<div class="fd-block"><h3 class="fd-h">Waves · next 5 days</h3>' + wave +
+        '<p class="fd-note">Bars are wave height, coloured by rating; the number on each bar is the period in seconds, and the arrow shows where the swell is heading. D / M / E are dawn, midday and evening.</p></div>' +
+        '<div class="fd-block"><h3 class="fd-h">Wind · Donghe · next 5 days</h3>' + wind +
+        '<p class="fd-note">Bars are wind speed in knots, coloured by the call at Donghe — green offshore, amber cross-shore, red onshore — and the arrow shows where the wind is blowing.' +
+        (anyModel ? " Later days use ECMWF model wind, which is less certain." : "") + "</p></div>";
+    } catch (e) { console.error(e); el.hidden = true; }
+  }
+
   function dayChartSvg(ctx, k, scores, bw, windSrc) {
     var W = 290, H = 150, x0 = 20, x1 = W - 4, t0 = new Date(k + "T04:00:00+08:00").getTime(), t1 = new Date(k + "T20:00:00+08:00").getTime();
     var X = function (t) { return x0 + (t - t0) / (t1 - t0) * (x1 - x0); };

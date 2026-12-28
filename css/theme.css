@@ -240,3 +240,22 @@ button.outlook-day[aria-expanded="true"] .od-more { transform: rotate(-135deg); 
 .od-cg-possible { border-color: var(--warn); color: var(--warn); }
 
 .od-cg-detail { margin: 0 0 0.6rem; font-size: 0.86rem; line-height: 1.45; }
+
+/* 5-day wave + wind bar charts (2026-12-28), under the 5-day strip.
+   They reuse the day chart's bar, period and arrow classes so the two read
+   as one vocabulary; only layout and the wind bar fills are new. */
+.five-day-charts { margin: 0.9rem 0 0; display: grid; gap: 0.9rem; }
+.fd-block { background: var(--bg-card); border-radius: var(--radius); padding: 0.7rem 0.8rem 0.5rem; }
+.fd-h { margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; }
+.fd-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.fd-note { margin: 0.35rem 0 0; font-size: 0.76rem; line-height: 1.4; color: var(--text-dim); }
+.fd-sep { stroke: var(--border); stroke-width: 1; }
+.fd-day { font: 700 11px var(--font-body); fill: var(--text); }
+.fd-blk { opacity: .75; }
+/* Wind bars take the same offshore/onshore colours as the arrows. */
+.fd-wind { fill: var(--text-dim); }
+.fd-wind.call-offshore { fill: var(--accent-2); }
+.fd-wind.call-onshore { fill: var(--danger); }
+.fd-wind.call-cross-shore, .fd-wind.call-light { fill: var(--warn); }
+/* Blocks that have already passed stay readable but recede. */
+.fd-past { opacity: .4; }

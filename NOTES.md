@@ -212,3 +212,30 @@ Owner decision: the rule stays as it is for now (no NE-only gating). A separate
 swell. Facts to start from: Oct 7 at Chenggong was 2.6–3.5 m, 7.8–9.1 s, 63–80°
 in daylight (longer period than NE-monsoon events, which run 5.8–7.5 s), and the
 24 h forecast peaked at E 2.6 against 4.4 observed, so the current rule misses it.
+
+## 5-day bar charts (2026-12-28)
+
+Two charts under the 5-day strip (`renderFiveDayCharts` in `js/app.js`,
+`.fd-*` in `css/theme.css`): wave height, and Donghe wind speed in knots.
+
+- **Three bars a day — Dawn / Midday / Evening** (owner's choice), reusing
+  the same `DAY_BLOCKS` ranges (5–9, 9–15, 15–19) as the day details, so the
+  two can't drift apart. One bar a day was rejected: it averages away the
+  offshore dawn, which is the thing that matters here.
+- They reuse the day chart's vocabulary rather than adding a second one —
+  the same `.odc-bar` rating colours, the period printed on the bar
+  (convention since 2026-10-29), and the same arrow rotated `dir + 180` to
+  point where the swell or wind is heading. **No colour key**, as decided
+  2026-10-14.
+- **Wave bars are coloured by rating**, so the chart answers "how good", not
+  only "how big". **Wind bars are coloured by `windCallDonghe`** — green
+  offshore, amber cross-shore, red onshore — which makes an offshore dawn
+  visible without reading a number.
+- Wind source matches the row above it: CWA while it reaches the day, ECMWF
+  after, and the note says so when any day is on model wind.
+- Blocks already past are dimmed (`.fd-past`), not dropped.
+- Directions are averaged as **vectors**, not arithmetically — the plain
+  mean of 350° and 10° is 180°, exactly backwards.
+- Caveat accepted at build time: these sit in the always-visible top region,
+  which cuts against the 2026-10-13 "too much info" reorganisation. Move
+  them into a collapsed section if the page starts to feel long.
