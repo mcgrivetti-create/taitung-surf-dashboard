@@ -13,15 +13,6 @@
                 "ElementName": "平均溫度",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "Temperature": "19"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
@@ -137,21 +128,30 @@
                         "Temperature": "14"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "Temperature": "17"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "Temperature": "15"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "最高溫度",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MaxTemperature": "19"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -238,7 +238,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxTemperature": "22"
+                        "MaxTemperature": "21"
                       }
                     ]
                   },
@@ -268,21 +268,30 @@
                         "MaxTemperature": "15"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxTemperature": "18"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxTemperature": "16"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "最低溫度",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MinTemperature": "18"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -306,7 +315,7 @@
                     "EndTime": "2027-01-03T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinTemperature": "17"
+                        "MinTemperature": "16"
                       }
                     ]
                   },
@@ -315,7 +324,7 @@
                     "EndTime": "2027-01-03T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinTemperature": "17"
+                        "MinTemperature": "16"
                       }
                     ]
                   },
@@ -396,7 +405,25 @@
                     "EndTime": "2027-01-08T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinTemperature": "13"
+                        "MinTemperature": "14"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinTemperature": "14"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinTemperature": "15"
                       }
                     ]
                   }
@@ -405,15 +432,6 @@
               {
                 "ElementName": "平均露點溫度",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "DewPoint": "14"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -437,7 +455,7 @@
                     "EndTime": "2027-01-03T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "DewPoint": "14"
+                        "DewPoint": "13"
                       }
                     ]
                   },
@@ -500,7 +518,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "DewPoint": "16"
+                        "DewPoint": "15"
                       }
                     ]
                   },
@@ -509,7 +527,7 @@
                     "EndTime": "2027-01-07T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "DewPoint": "13"
+                        "DewPoint": "14"
                       }
                     ]
                   },
@@ -518,7 +536,7 @@
                     "EndTime": "2027-01-07T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "DewPoint": "11"
+                        "DewPoint": "12"
                       }
                     ]
                   },
@@ -530,21 +548,30 @@
                         "DewPoint": "11"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "DewPoint": "12"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "DewPoint": "12"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "平均相對濕度",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "RelativeHumidity": "75"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -661,21 +688,30 @@
                         "RelativeHumidity": "80"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "RelativeHumidity": "77"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "RelativeHumidity": "80"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "最高體感溫度",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MaxApparentTemperature": "14"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -717,7 +753,7 @@
                     "EndTime": "2027-01-04T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxApparentTemperature": "16"
+                        "MaxApparentTemperature": "17"
                       }
                     ]
                   },
@@ -735,7 +771,7 @@
                     "EndTime": "2027-01-05T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxApparentTemperature": "19"
+                        "MaxApparentTemperature": "18"
                       }
                     ]
                   },
@@ -762,7 +798,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxApparentTemperature": "18"
+                        "MaxApparentTemperature": "19"
                       }
                     ]
                   },
@@ -771,7 +807,7 @@
                     "EndTime": "2027-01-07T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxApparentTemperature": "14"
+                        "MaxApparentTemperature": "15"
                       }
                     ]
                   },
@@ -789,7 +825,25 @@
                     "EndTime": "2027-01-08T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxApparentTemperature": "10"
+                        "MaxApparentTemperature": "11"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxApparentTemperature": "15"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxApparentTemperature": "14"
                       }
                     ]
                   }
@@ -799,20 +853,11 @@
                 "ElementName": "最低體感溫度",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MinApparentTemperature": "12"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinApparentTemperature": "12"
+                        "MinApparentTemperature": "14"
                       }
                     ]
                   },
@@ -848,7 +893,7 @@
                     "EndTime": "2027-01-04T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinApparentTemperature": "15"
+                        "MinApparentTemperature": "14"
                       }
                     ]
                   },
@@ -857,7 +902,7 @@
                     "EndTime": "2027-01-04T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinApparentTemperature": "15"
+                        "MinApparentTemperature": "14"
                       }
                     ]
                   },
@@ -893,7 +938,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinApparentTemperature": "14"
+                        "MinApparentTemperature": "15"
                       }
                     ]
                   },
@@ -923,22 +968,30 @@
                         "MinApparentTemperature": "10"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinApparentTemperature": "10"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinApparentTemperature": "13"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "最大舒適度指數",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MaxComfortIndex": "18",
-                        "MaxComfortIndexDescription": "稍有寒意"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -1064,8 +1117,28 @@
                     "EndTime": "2027-01-08T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MaxComfortIndex": "14",
+                        "MaxComfortIndex": "15",
                         "MaxComfortIndexDescription": "寒冷"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxComfortIndex": "18",
+                        "MaxComfortIndexDescription": "稍有寒意"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MaxComfortIndex": "16",
+                        "MaxComfortIndexDescription": "稍有寒意"
                       }
                     ]
                   }
@@ -1074,16 +1147,6 @@
               {
                 "ElementName": "最小舒適度指數",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "MinComfortIndex": "17",
-                        "MinComfortIndexDescription": "稍有寒意"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -1199,7 +1262,7 @@
                     "EndTime": "2027-01-07T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinComfortIndex": "14",
+                        "MinComfortIndex": "15",
                         "MinComfortIndexDescription": "寒冷"
                       }
                     ]
@@ -1209,7 +1272,27 @@
                     "EndTime": "2027-01-08T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "MinComfortIndex": "13",
+                        "MinComfortIndex": "14",
+                        "MinComfortIndexDescription": "寒冷"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinComfortIndex": "14",
+                        "MinComfortIndexDescription": "寒冷"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "MinComfortIndex": "15",
                         "MinComfortIndexDescription": "寒冷"
                       }
                     ]
@@ -1220,22 +1303,12 @@
                 "ElementName": "風速",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "WindSpeed": ">= 11",
-                        "BeaufortScale": ">= 6"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WindSpeed": ">= 11",
-                        "BeaufortScale": ">= 6"
+                        "WindSpeed": "7",
+                        "BeaufortScale": "4"
                       }
                     ]
                   },
@@ -1274,8 +1347,8 @@
                     "EndTime": "2027-01-04T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WindSpeed": "5",
-                        "BeaufortScale": "3"
+                        "WindSpeed": "6",
+                        "BeaufortScale": "4"
                       }
                     ]
                   },
@@ -1304,8 +1377,8 @@
                     "EndTime": "2027-01-05T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WindSpeed": "8",
-                        "BeaufortScale": "5"
+                        "WindSpeed": "7",
+                        "BeaufortScale": "4"
                       }
                     ]
                   },
@@ -1314,7 +1387,7 @@
                     "EndTime": "2027-01-06T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WindSpeed": "6",
+                        "WindSpeed": "7",
                         "BeaufortScale": "4"
                       }
                     ]
@@ -1324,7 +1397,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WindSpeed": "9",
+                        "WindSpeed": "8",
                         "BeaufortScale": "5"
                       }
                     ]
@@ -1356,6 +1429,26 @@
                       {
                         "WindSpeed": "8",
                         "BeaufortScale": "5"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WindSpeed": "7",
+                        "BeaufortScale": "4"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WindSpeed": "6",
+                        "BeaufortScale": "4"
                       }
                     ]
                   }
@@ -1365,15 +1458,6 @@
                 "ElementName": "風向",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "WindDirection": "東北風"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
@@ -1484,6 +1568,24 @@
                   {
                     "StartTime": "2027-01-07T18:00:00+08:00",
                     "EndTime": "2027-01-08T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WindDirection": "偏北風"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WindDirection": "偏北風"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
                     "ElementValue": [
                       {
                         "WindDirection": "偏北風"
@@ -1496,15 +1598,6 @@
                 "ElementName": "12小時降雨機率",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "ProbabilityOfPrecipitation": "20"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
@@ -1554,7 +1647,7 @@
                     "EndTime": "2027-01-04T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "ProbabilityOfPrecipitation": "-"
+                        "ProbabilityOfPrecipitation": "20"
                       }
                     ]
                   },
@@ -1563,7 +1656,7 @@
                     "EndTime": "2027-01-05T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "ProbabilityOfPrecipitation": "-"
+                        "ProbabilityOfPrecipitation": "20"
                       }
                     ]
                   },
@@ -1620,22 +1713,30 @@
                         "ProbabilityOfPrecipitation": "-"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "ProbabilityOfPrecipitation": "-"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "ProbabilityOfPrecipitation": "-"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "天氣現象",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "Weather": "多雲時陰",
-                        "WeatherCode": "05"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
@@ -1721,8 +1822,8 @@
                     "EndTime": "2027-01-06T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "Weather": "多雲短暫雨",
-                        "WeatherCode": "08"
+                        "Weather": "多雲",
+                        "WeatherCode": "04"
                       }
                     ]
                   },
@@ -1765,22 +1866,32 @@
                         "WeatherCode": "06"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "Weather": "多雲時晴",
+                        "WeatherCode": "03"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "Weather": "晴時多雲",
+                        "WeatherCode": "02"
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "ElementName": "紫外線指數",
                 "Time": [
-                  {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "UVIndex": "3",
-                        "UVExposureLevel": "中量級"
-                      }
-                    ]
-                  },
                   {
                     "StartTime": "2027-01-02T06:00:00+08:00",
                     "EndTime": "2027-01-02T18:00:00+08:00",
@@ -1840,6 +1951,16 @@
                         "UVExposureLevel": "低量級"
                       }
                     ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "UVIndex": "4",
+                        "UVExposureLevel": "中量級"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1847,20 +1968,11 @@
                 "ElementName": "天氣預報綜合描述",
                 "Time": [
                   {
-                    "StartTime": "2027-01-01T12:00:00+08:00",
-                    "EndTime": "2027-01-01T18:00:00+08:00",
-                    "ElementValue": [
-                      {
-                        "WeatherDescription": "多雲時陰。降雨機率20%。溫度攝氏18至19度。稍有寒意。東北風 風速>= 6級(每秒>= 11公尺)。相對濕度75%。"
-                      }
-                    ]
-                  },
-                  {
                     "StartTime": "2027-01-01T18:00:00+08:00",
                     "EndTime": "2027-01-02T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "陰時多雲。降雨機率20%。溫度攝氏16至18度。稍有寒意。偏北風 風速>= 6級(每秒>= 11公尺)。相對濕度77%。"
+                        "WeatherDescription": "陰時多雲。降雨機率20%。溫度攝氏16至18度。稍有寒意。偏北風 風速4級(每秒7公尺)。相對濕度77%。"
                       }
                     ]
                   },
@@ -1878,7 +1990,7 @@
                     "EndTime": "2027-01-03T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "陰時多雲。降雨機率20%。溫度攝氏17至18度。稍有寒意。偏北風 風速4級(每秒6公尺)。相對濕度79%。"
+                        "WeatherDescription": "陰時多雲。降雨機率20%。溫度攝氏16至18度。稍有寒意。偏北風 風速4級(每秒6公尺)。相對濕度79%。"
                       }
                     ]
                   },
@@ -1887,7 +1999,7 @@
                     "EndTime": "2027-01-03T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲。降雨機率20%。溫度攝氏17至20度。稍有寒意。東北風 風速4級(每秒6公尺)。相對濕度76%。"
+                        "WeatherDescription": "多雲。降雨機率20%。溫度攝氏16至20度。稍有寒意。東北風 風速4級(每秒6公尺)。相對濕度76%。"
                       }
                     ]
                   },
@@ -1896,7 +2008,7 @@
                     "EndTime": "2027-01-04T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲時晴。降雨機率20%。溫度攝氏17至18度。稍有寒意。偏北風 風速3級(每秒5公尺)。相對濕度82%。"
+                        "WeatherDescription": "多雲時晴。降雨機率20%。溫度攝氏17至18度。稍有寒意。偏北風 風速4級(每秒6公尺)。相對濕度82%。"
                       }
                     ]
                   },
@@ -1905,7 +2017,7 @@
                     "EndTime": "2027-01-04T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "晴時多雲。溫度攝氏17至23度。稍有寒意至舒適。東北風 風速4級(每秒7公尺)。相對濕度74%。"
+                        "WeatherDescription": "晴時多雲。降雨機率20%。溫度攝氏17至23度。稍有寒意至舒適。東北風 風速4級(每秒7公尺)。相對濕度74%。"
                       }
                     ]
                   },
@@ -1914,7 +2026,7 @@
                     "EndTime": "2027-01-05T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲時晴。溫度攝氏18至20度。稍有寒意。偏北風 風速4級(每秒7公尺)。相對濕度82%。"
+                        "WeatherDescription": "多雲時晴。降雨機率20%。溫度攝氏18至20度。稍有寒意。偏北風 風速4級(每秒7公尺)。相對濕度82%。"
                       }
                     ]
                   },
@@ -1923,7 +2035,7 @@
                     "EndTime": "2027-01-05T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲。溫度攝氏18至22度。稍有寒意至舒適。偏北風 風速5級(每秒8公尺)。相對濕度77%。"
+                        "WeatherDescription": "多雲。溫度攝氏18至22度。稍有寒意至舒適。偏北風 風速4級(每秒7公尺)。相對濕度77%。"
                       }
                     ]
                   },
@@ -1932,7 +2044,7 @@
                     "EndTime": "2027-01-06T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲短暫雨。溫度攝氏18至20度。稍有寒意。偏北風 風速4級(每秒6公尺)。相對濕度81%。"
+                        "WeatherDescription": "多雲。溫度攝氏18至20度。稍有寒意。偏北風 風速4級(每秒7公尺)。相對濕度81%。"
                       }
                     ]
                   },
@@ -1941,7 +2053,7 @@
                     "EndTime": "2027-01-06T18:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "多雲。溫度攝氏18至22度。稍有寒意至舒適。偏北風 風速5級(每秒9公尺)。相對濕度76%。"
+                        "WeatherDescription": "多雲。溫度攝氏18至21度。稍有寒意至舒適。偏北風 風速5級(每秒8公尺)。相對濕度76%。"
                       }
                     ]
                   },
@@ -1968,7 +2080,25 @@
                     "EndTime": "2027-01-08T06:00:00+08:00",
                     "ElementValue": [
                       {
-                        "WeatherDescription": "陰時多雲。溫度攝氏13至15度。寒冷。偏北風 風速5級(每秒8公尺)。相對濕度80%。"
+                        "WeatherDescription": "陰時多雲。溫度攝氏14至15度。寒冷。偏北風 風速5級(每秒8公尺)。相對濕度80%。"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T06:00:00+08:00",
+                    "EndTime": "2027-01-08T18:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WeatherDescription": "多雲時晴。溫度攝氏14至18度。寒冷至稍有寒意。偏北風 風速4級(每秒7公尺)。相對濕度77%。"
+                      }
+                    ]
+                  },
+                  {
+                    "StartTime": "2027-01-08T18:00:00+08:00",
+                    "EndTime": "2027-01-09T06:00:00+08:00",
+                    "ElementValue": [
+                      {
+                        "WeatherDescription": "晴時多雲。溫度攝氏15至16度。寒冷至稍有寒意。偏北風 風速4級(每秒6公尺)。相對濕度80%。"
                       }
                     ]
                   }
